@@ -1,5 +1,3 @@
-<!-- AuthPage.vue -->
-
 <script setup lang="ts">
 import { ref } from 'vue'
 
@@ -22,7 +20,6 @@ const isLogin = ref(true)
     "
   >
 
-    <!-- FORM SIDE -->
     <div
       class="
         w-full
@@ -57,13 +54,10 @@ const isLogin = ref(true)
               : '-translate-x-1/2'
           "
         >
-
-          <!-- LOGIN -->
           <div class="w-1/2 flex justify-center">
             <LoginForm @switch="isLogin = false" />
           </div>
 
-          <!-- REGISTER -->
           <div class="w-1/2 flex justify-center">
             <RegisterForm @switch="isLogin = true" />
           </div>
@@ -74,7 +68,6 @@ const isLogin = ref(true)
 
     </div>
 
-    <!-- IMAGE SIDE -->
     <div
       class="
         hidden

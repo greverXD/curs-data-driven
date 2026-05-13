@@ -42,7 +42,6 @@ const categories = [
       Фильтр
     </h2>
 
-    <!-- CATEGORIES -->
     <div class="flex flex-wrap lg:flex-col gap-2 mb-6">
 
       <button
@@ -67,7 +66,6 @@ const categories = [
 
     </div>
 
-    <!-- SORT -->
     <div>
 
       <h3 class="mb-2 font-medium">

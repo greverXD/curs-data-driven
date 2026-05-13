@@ -1,5 +1,3 @@
-<!-- AuthSuccess.vue -->
-
 <script setup lang="ts">
 import { useRoute, useRouter } from 'vue-router'
 import { onMounted, ref } from 'vue'
@@ -69,7 +67,6 @@ onMounted(() => {
       "
     >
 
-      <!-- LOADING -->
       <div
         v-if="loading && !error"
         class="flex flex-col items-center gap-4"
@@ -96,7 +93,6 @@ onMounted(() => {
 
       </div>
 
-      <!-- ERROR -->
       <div
         v-else
         class="

@@ -22,7 +22,6 @@ const current = ref(props.images[0])
     "
   >
 
-    <!-- THUMBNAILS -->
     <div
       class="
         flex
@@ -50,7 +49,6 @@ const current = ref(props.images[0])
 
     </div>
 
-    <!-- MAIN IMAGE -->
     <div class="relative w-full min-w-0">
 
       <img

@@ -2,7 +2,6 @@
 
   <div>
 
-    <!-- HEADER -->
     <div class="mb-6">
 
       <h2 class="text-2xl font-bold">
@@ -15,10 +14,8 @@
 
     </div>
 
-    <!-- SETTINGS -->
     <div class="space-y-4">
 
-      <!-- EMAIL -->
       <div
         class="
           border

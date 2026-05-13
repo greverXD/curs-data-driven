@@ -1,5 +1,3 @@
-<!-- AboutPage.vue / FAQ -->
-
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 
@@ -136,8 +134,6 @@ const faqs = [
         </div>
 
       </div>
-
-      <!-- CONTACT BLOCK -->
       <div
         class="
           bg-black

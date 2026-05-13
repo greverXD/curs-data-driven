@@ -40,15 +40,12 @@ watch(isMenuOpen, (val) => {
 
     <div class="flex justify-between items-center px-4 md:px-8 h-[80px]">
 
-      <!-- LEFT -->
       <div class="flex items-center gap-6">
 
-        <!-- LOGO -->
         <h1 class="font-bold text-xl shrink-0">
           MyShop
         </h1>
 
-        <!-- DESKTOP NAV -->
         <nav class="hidden md:flex gap-4 text-gray-600">
 
           <router-link to="/">

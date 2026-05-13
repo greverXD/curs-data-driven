@@ -1,5 +1,3 @@
-<!-- DashboardPage.vue -->
-
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import axios from '../../api/axios'
@@ -39,13 +37,11 @@ onMounted(async () => {
     class="space-y-6"
   >
 
-    <!-- STATS -->
     <StatsCards
       :stats="data.stats"
       :funnel="data.funnel"
     />
 
-    <!-- FUNNEL -->
     <div
       class="
         grid
@@ -98,7 +94,6 @@ onMounted(async () => {
 
     </div>
 
-    <!-- CHARTS -->
     <div
       class="
         grid
@@ -107,8 +102,6 @@ onMounted(async () => {
         gap-6
       "
     >
-
-      <!-- REVENUE -->
       <div
         class="
           bg-white
@@ -128,7 +121,6 @@ onMounted(async () => {
 
       </div>
 
-      <!-- ORDERS -->
       <div
         class="
           bg-white
@@ -180,7 +172,6 @@ onMounted(async () => {
 
     </div>
 
-    <!-- BOTTOM -->
     <div
       class="
         grid

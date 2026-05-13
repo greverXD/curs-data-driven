@@ -51,7 +51,6 @@ const links = [
     "
   >
 
-    <!-- TOP -->
     <div
       class="
         h-[72px]
@@ -68,7 +67,6 @@ const links = [
         Admin
       </h1>
 
-      <!-- MOBILE CLOSE -->
       <button
         class="lg:hidden text-3xl"
         @click="$emit('close')"
@@ -78,7 +76,6 @@ const links = [
 
     </div>
 
-    <!-- NAV -->
     <nav
       class="
         flex-1

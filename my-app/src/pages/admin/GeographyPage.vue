@@ -1,5 +1,3 @@
-<!-- GeographyPage.vue -->
-
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import api from '../../api/axios'
@@ -28,8 +26,6 @@ onMounted(async () => {
         gap-6
       "
     >
-
-      <!-- BROWSERS -->
       <div
         class="
           bg-white
@@ -66,7 +62,6 @@ onMounted(async () => {
 
       </div>
 
-      <!-- DEVICES -->
       <div
         class="
           bg-white
@@ -102,7 +97,6 @@ onMounted(async () => {
 
       </div>
 
-      <!-- OS -->
       <div
         class="
           bg-white

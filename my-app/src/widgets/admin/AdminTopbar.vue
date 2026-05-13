@@ -31,10 +31,8 @@ const resetFilters = () => {
     "
   >
 
-    <!-- LEFT -->
     <div class="flex items-center gap-4">
 
-      <!-- BURGER -->
       <button
         class="lg:hidden text-3xl"
         @click="$emit('openSidebar')"
@@ -48,7 +46,6 @@ const resetFilters = () => {
 
     </div>
 
-    <!-- FILTERS -->
     <div
       class="
         flex

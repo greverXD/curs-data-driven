@@ -1,5 +1,3 @@
-<!-- DeliveryPage.vue -->
-
 <script setup>
 import Footer from '../widgets/Footer.vue'
 import Header from '../widgets/Header.vue'
@@ -24,7 +22,6 @@ import Header from '../widgets/Header.vue'
       "
     >
 
-      <!-- TITLE -->
       <h1
         class="
           text-3xl
@@ -36,7 +33,6 @@ import Header from '../widgets/Header.vue'
         Доставка
       </h1>
 
-      <!-- STEPS -->
       <div
         class="
           grid
@@ -119,7 +115,6 @@ import Header from '../widgets/Header.vue'
 
       </div>
 
-      <!-- DELIVERY TYPES -->
       <div
         class="
           border
@@ -196,7 +191,6 @@ import Header from '../widgets/Header.vue'
 
       </div>
 
-      <!-- CONDITIONS -->
       <div class="mb-10">
 
         <h2
@@ -225,7 +219,6 @@ import Header from '../widgets/Header.vue'
 
       </div>
 
-      <!-- INTERNATIONAL -->
       <div
         class="
           border

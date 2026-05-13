@@ -1,5 +1,3 @@
-<!-- AnalyticsDashboard.vue -->
-
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import api from '../../api/axios'
@@ -44,7 +42,6 @@ const getActionText = (type: string) => {
 
 <template>
 
-  <!-- LOADING -->
   <div
     v-if="loading"
     class="text-center py-20 text-gray-500"
@@ -52,13 +49,12 @@ const getActionText = (type: string) => {
     Загрузка аналитики...
   </div>
 
-  <!-- CONTENT -->
+
   <div
     v-else-if="data"
     class="space-y-6"
   >
 
-    <!-- GRID -->
     <div
       class="
         grid
@@ -68,7 +64,6 @@ const getActionText = (type: string) => {
       "
     >
 
-      <!-- FUNNEL -->
       <div
         class="
           bg-white
@@ -137,7 +132,6 @@ const getActionText = (type: string) => {
 
       </div>
 
-      <!-- VISITS -->
       <div
         class="
           bg-white
@@ -168,8 +162,6 @@ const getActionText = (type: string) => {
         </div>
 
       </div>
-
-      <!-- REVENUE -->
       <div
         class="
           bg-white
@@ -202,7 +194,6 @@ const getActionText = (type: string) => {
 
       </div>
 
-      <!-- TIMELINE -->
       <div
         class="
           bg-white
@@ -252,7 +243,6 @@ const getActionText = (type: string) => {
 
     </div>
 
-    <!-- HEATMAP -->
     <div
       class="
         bg-white

@@ -1,5 +1,3 @@
-<!-- CustomersAnalytics.vue -->
-
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import api from '../../api/axios'
@@ -28,7 +26,6 @@ onMounted(async () => {
       "
     >
 
-      <!-- LATEST USERS -->
       <div
         class="
           bg-white
@@ -71,7 +68,6 @@ onMounted(async () => {
 
       </div>
 
-      <!-- ACTIVE USERS -->
       <div
         class="
           bg-white
@@ -118,7 +114,6 @@ onMounted(async () => {
 
       </div>
 
-      <!-- BROWSER -->
       <div
         class="
           bg-white

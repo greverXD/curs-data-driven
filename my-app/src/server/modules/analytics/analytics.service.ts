@@ -6,7 +6,6 @@ export const getDashboard = async () => {
   const last7Days = new Date()
   last7Days.setDate(now.getDate() - 7)
 
-  // 👀 посещения
   const visitsRaw = await prisma.analyticsEvent.groupBy({
     by: ['createdAt'],
     where: {
@@ -26,7 +25,6 @@ export const getDashboard = async () => {
     count: item._count
   }))
 
-  // 📦 заказы
   const ordersRaw = await prisma.order.groupBy({
     by: ['createdAt'],
     where: {
@@ -49,7 +47,6 @@ export const getDashboard = async () => {
     revenue: item._sum.total || 0
   }))
 
-  // 👥 пользователи
   const usersRaw = await prisma.user.groupBy({
     by: ['createdAt'],
     where: {
@@ -68,7 +65,6 @@ export const getDashboard = async () => {
     count: item._count
   }))
 
-  // 📊 основные метрики
   const totalUsers = await prisma.user.count()
 
   const totalOrders = await prisma.order.count()
@@ -90,7 +86,6 @@ export const getDashboard = async () => {
       ? (revenue._sum.total || 0) / totalOrders
       : 0
 
-  // 🔥 топ товары
   const topProductsRaw = await prisma.orderItem.groupBy({
     by: ['productId'],
     _sum: {
@@ -119,7 +114,6 @@ export const getDashboard = async () => {
     })
   )
 
-  // 🕓 последние заказы
   const recentOrders = await prisma.order.findMany({
     take: 5,
     orderBy: {
@@ -130,7 +124,6 @@ export const getDashboard = async () => {
     }
   })
 
-  // 🔥 conversion funnel
   const pageViews = await prisma.analyticsEvent.count({
     where: {
       type: 'PAGE_VIEW'
@@ -155,7 +148,6 @@ export const getDashboard = async () => {
     }
   })
 
-  // 🕒 visits by hour
   const visitsByHourRaw = await prisma.analyticsEvent.findMany({
     where: {
       type: 'PAGE_VIEW'
@@ -179,7 +171,6 @@ export const getDashboard = async () => {
     visitsByHour[hour].visits++
   })
 
-  // 🛒 top categories
   const topCategoriesRaw = await prisma.orderItem.findMany({
     include: {
       product: true
@@ -202,7 +193,6 @@ export const getDashboard = async () => {
     }))
     .sort((a, b) => b.sold - a.sold)
 
-  // 📈 conversion metrics
   const conversion = {
     viewsToCart:
       productViews > 0
@@ -215,7 +205,6 @@ export const getDashboard = async () => {
         : 0
   }
 
-  // 📏 top sizes
   const topSizesRaw = await prisma.orderItem.findMany({
     include: {
       variant: true
@@ -381,7 +370,6 @@ geoEvents.forEach(event => {
   event.userId || event.ipAddress || 'guest'
 }-${event.userAgent || 'unknown'}`
 
-  // Browsers
 if (ua.includes('Edg')) {
   browserUsers.Edge.add(uniqueKey)
 } else if (ua.includes('Firefox')) {
@@ -395,7 +383,6 @@ if (ua.includes('Edg')) {
   browserUsers.Chrome.add(uniqueKey)
 }
 
-  // Devices
   if (/Mobile|Android|iPhone/i.test(ua)) {
     deviceUsers.Mobile.add(uniqueKey)
   } else if (/Tablet|iPad/i.test(ua)) {
@@ -404,7 +391,6 @@ if (ua.includes('Edg')) {
     deviceUsers.Desktop.add(uniqueKey)
   }
 
-  // OS
   if (ua.includes('Android')) {
   osUsers.Android.add(uniqueKey)
 } else if (ua.includes('iPhone')) {

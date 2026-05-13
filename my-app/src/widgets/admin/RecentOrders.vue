@@ -1,5 +1,3 @@
-<!-- RecentOrders.vue -->
-
 <script setup lang="ts">
 defineProps<{
   orders: any[]

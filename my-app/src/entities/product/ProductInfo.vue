@@ -12,12 +12,10 @@ defineEmits(['selectSize'])
 
   <div class="w-full min-w-0 max-w-full">
 
-    <!-- TITLE -->
     <h1 class="text-3xl md:text-4xl font-bold">
       {{ product.title }}
     </h1>
 
-    <!-- PRICE -->
     <div
   class="
     flex
@@ -28,7 +26,6 @@ defineEmits(['selectSize'])
   "
 >
 
-  <!-- NEW PRICE -->
   <p class="text-3xl font-bold">
     {{
       Math.round(
@@ -41,7 +38,6 @@ defineEmits(['selectSize'])
     }} $
   </p>
 
-  <!-- OLD PRICE -->
   <p
     v-if="product.discountPercent"
     class="
@@ -53,7 +49,6 @@ defineEmits(['selectSize'])
     {{ selectedVariant?.price }} $
   </p>
 
-  <!-- DISCOUNT BADGE -->
   <div
     v-if="product.discountPercent"
     class="
@@ -70,12 +65,10 @@ defineEmits(['selectSize'])
 
 </div>
 
-    <!-- DESCRIPTION -->
     <p class="mt-6 text-gray-600 leading-7">
       {{ product.description }}
     </p>
 
-    <!-- SIZES -->
     <div class="mt-8">
 
       <p class="mb-3 font-medium">

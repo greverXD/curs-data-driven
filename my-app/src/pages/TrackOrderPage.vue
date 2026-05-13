@@ -20,7 +20,6 @@ const trackOrder = () => {
 
   console.log('Track:', orderId.value)
 
-  // временная заглушка
   orderFound.value = true
 }
 </script>
@@ -44,7 +43,6 @@ const trackOrder = () => {
       "
     >
 
-      <!-- TITLE -->
       <h1
         class="
           text-3xl
@@ -56,7 +54,6 @@ const trackOrder = () => {
         Отследить заказ
       </h1>
 
-      <!-- TRACK FORM -->
       <div
         class="
           border
@@ -132,7 +129,6 @@ const trackOrder = () => {
 
       </div>
 
-      <!-- RESULT -->
       <transition name="fade">
 
         <div
@@ -187,7 +183,6 @@ const trackOrder = () => {
 
           </div>
 
-          <!-- TIMELINE -->
           <div class="space-y-6">
 
             <div class="flex gap-4">
@@ -287,7 +282,6 @@ const trackOrder = () => {
 
       </transition>
 
-      <!-- FEATURES -->
       <div
         class="
           grid

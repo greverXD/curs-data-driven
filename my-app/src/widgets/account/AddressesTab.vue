@@ -55,7 +55,6 @@ onMounted(async () => {
 
     </div>
 
-    <!-- LOADING -->
     <div
       v-if="loading"
       class="text-gray-400"
@@ -63,7 +62,6 @@ onMounted(async () => {
       Загрузка...
     </div>
 
-    <!-- EMPTY -->
     <div
       v-else-if="addresses.length === 0"
       class="
@@ -77,7 +75,6 @@ onMounted(async () => {
       Адресов пока нет
     </div>
 
-    <!-- LIST -->
     <div
       v-else
       class="grid gap-4"

@@ -1,5 +1,3 @@
-<!-- ProductsAdminPage.vue -->
-
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { getDiscountPrice } from '../../lib/pricing'
@@ -139,7 +137,6 @@ const uploadImage = async (
     class="space-y-10"
   >
 
-    <!-- CREATE -->
     <div
       class="
         bg-white
@@ -207,7 +204,6 @@ const uploadImage = async (
 
       </div>
 
-      <!-- VARIANTS -->
       <div class="mt-8">
 
         <div
@@ -315,7 +311,6 @@ const uploadImage = async (
 
     </div>
 
-    <!-- PRODUCTS -->
     <div
       class="
         bg-white
@@ -375,7 +370,7 @@ const uploadImage = async (
 
         </div>
 
-        <!-- VARIANTS -->
+        
         <div class="mt-4 space-y-3">
 
           <div

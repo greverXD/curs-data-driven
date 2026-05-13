@@ -27,7 +27,6 @@ onMounted(async () => {
       "
     >
 
-      <!-- TITLE -->
       <div class="mb-8">
 
         <h1 class="text-3xl md:text-4xl font-bold">
@@ -40,7 +39,6 @@ onMounted(async () => {
 
       </div>
 
-      <!-- LAYOUT -->
       <div
         class="
           flex
@@ -50,7 +48,6 @@ onMounted(async () => {
         "
       >
 
-        <!-- SIDEBAR -->
         <aside
           class="
             w-full
@@ -64,7 +61,6 @@ onMounted(async () => {
           "
         >
 
-          <!-- USER -->
           <div class="mb-6 pb-6 border-b">
 
             <div
@@ -87,7 +83,6 @@ onMounted(async () => {
 
           </div>
 
-          <!-- NAV -->
           <nav class="flex flex-col gap-2">
 
             <router-link
@@ -136,7 +131,6 @@ onMounted(async () => {
 
         </aside>
 
-        <!-- CONTENT -->
         <section
           class="
             flex-1

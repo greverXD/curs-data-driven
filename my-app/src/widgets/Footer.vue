@@ -13,7 +13,6 @@
     "
   >
 
-    <!-- BRAND -->
     <div>
       <h3 class="font-bold text-xl mb-2">
         MyShop
@@ -24,7 +23,6 @@
       </p>
     </div>
 
-    <!-- INFO -->
     <div>
       <h4 class="mb-3 font-semibold">
         Информация
@@ -59,7 +57,6 @@
       </ul>
     </div>
 
-    <!-- HELP -->
     <div>
       <h4 class="mb-3 font-semibold">
         Помощь
@@ -88,7 +85,6 @@
       </ul>
     </div>
 
-    <!-- SOCIAL -->
     <div>
       <h4 class="mb-3 font-semibold">
         Соц сети

@@ -29,7 +29,6 @@ onMounted(async () => {
 
   <div>
 
-    <!-- HEADER -->
     <div class="mb-6">
 
       <h2 class="text-2xl font-bold">
@@ -42,7 +41,6 @@ onMounted(async () => {
 
     </div>
 
-    <!-- LOADING -->
     <div
       v-if="loading"
       class="text-gray-400"
@@ -50,7 +48,6 @@ onMounted(async () => {
       Загрузка...
     </div>
 
-    <!-- EMPTY -->
     <div
       v-else-if="orders.length === 0"
       class="
@@ -71,7 +68,6 @@ onMounted(async () => {
 
     </div>
 
-    <!-- ORDERS -->
     <div
       v-else
       class="space-y-4"
@@ -89,7 +85,6 @@ onMounted(async () => {
         "
       >
 
-        <!-- TOP -->
         <div
           class="
             flex
@@ -129,7 +124,6 @@ onMounted(async () => {
 
         </div>
 
-        <!-- INFO -->
         <div
           class="
             flex

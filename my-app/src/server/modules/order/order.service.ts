@@ -1,7 +1,7 @@
 import prisma from '../../config/db'
 import { CreateOrderDto } from './order.types'
 import { Request, Response } from 'express'
-// 🛒 Создание заказа
+
 export const createOrder = async ( req: Request,userId: string,data: CreateOrderDto) => {
   const {
   customerName,
@@ -15,7 +15,7 @@ export const createOrder = async ( req: Request,userId: string,data: CreateOrder
   const itemsData = []
 
   for (const item of data.items) {
-    // 👇 ищем variant, а не product
+  
     const variant = await prisma.variant.findUnique({
       where: { id: item.variantId }
     })
@@ -38,7 +38,6 @@ itemsData.push({
 })
   }
 
-  // 🧾 создаём заказ
 const order = await prisma.order.create({
 data: {
   userId,
@@ -74,14 +73,13 @@ await prisma.analyticsEvent.create({
 return order
 }
 
-// 📦 Заказы пользователя
 export const getUserOrders = async (userId: string) => {
   return prisma.order.findMany({
     where: { userId },
     include: {
       items: {
         include: {
-          product: true // 👈 чтобы фронт знал что это за товар
+          product: true 
         }
       }
     },
@@ -91,7 +89,6 @@ export const getUserOrders = async (userId: string) => {
   })
 }
 
-// 📄 Один заказ
 export const getById = async (id: string, userId: string) => {
   const order = await prisma.order.findUnique({
     where: { id },
@@ -104,7 +101,6 @@ export const getById = async (id: string, userId: string) => {
     }
   })
 
-  // 🔒 защита (очень важно)
   if (!order || order.userId !== userId) {
     throw new Error('Order not found or access denied')
   }

@@ -4,7 +4,7 @@ const prisma = new PrismaClient()
 await prisma.variant.deleteMany()
 await prisma.product.deleteMany()
 async function main() {
-  // 🟢 КРОССОВКИ
+
   await prisma.product.createMany({
     data: [
       {
@@ -22,7 +22,7 @@ async function main() {
     ]
   })
 
-  // 🟢 ФУТБОЛКИ
+
   await prisma.product.createMany({
     data: [
       {
@@ -40,7 +40,7 @@ async function main() {
     ]
   })
 
-  // 🟢 ХУДИ
+
   await prisma.product.createMany({
     data: [
       {
@@ -58,7 +58,6 @@ async function main() {
     ]
   })
 
-  // 🟢 ДЖИНСЫ
   await prisma.product.createMany({
     data: [
       {
@@ -76,7 +75,7 @@ async function main() {
     ]
   })
 
-  // ❗ Теперь добавим variants отдельно (важно для твоей модели)
+
 
   const products = await prisma.product.findMany()
 

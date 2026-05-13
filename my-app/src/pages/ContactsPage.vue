@@ -1,5 +1,3 @@
-<!-- ContactsPage.vue -->
-
 <script setup>
 import { ref } from 'vue'
 
@@ -57,7 +55,6 @@ const submit = () => {
         "
       >
 
-        <!-- INFO -->
         <div class="space-y-6">
 
           <div
@@ -111,7 +108,6 @@ const submit = () => {
 
         </div>
 
-        <!-- FORM -->
         <div
           class="
             border

@@ -16,11 +16,9 @@ const pinia = createPinia()
 
 app.use(pinia)
 
-// auth
 const authStore = useAuthStore()
 authStore.init()
 
-// favorites
 const favoritesStore =
   useFavoritesStore()
 

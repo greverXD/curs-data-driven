@@ -1,5 +1,3 @@
-<!-- LoginForm.vue -->
-
 <script setup lang="ts">
 import { ref } from 'vue'
 import { login } from './api'
@@ -72,7 +70,6 @@ const loginWithGoogle = () => {
       Вход
     </h2>
 
-    <!-- EMAIL -->
     <input
       v-model="email"
       placeholder="Email"
@@ -88,7 +85,6 @@ const loginWithGoogle = () => {
       "
     />
 
-    <!-- PASSWORD -->
     <input
       v-model="password"
       type="password"
@@ -105,7 +101,6 @@ const loginWithGoogle = () => {
       "
     />
 
-    <!-- BUTTON -->
     <button
       @click="handleLogin"
       :disabled="loading"
@@ -131,7 +126,6 @@ const loginWithGoogle = () => {
       </span>
     </button>
 
-    <!-- SOCIAL -->
     <div class="flex gap-3 mt-5">
 
       <button
@@ -163,7 +157,6 @@ const loginWithGoogle = () => {
 
     </div>
 
-    <!-- SWITCH -->
     <p
       class="
         mt-6
@@ -187,7 +180,6 @@ const loginWithGoogle = () => {
 
     </p>
 
-    <!-- ERROR -->
     <p
       v-if="error"
       class="

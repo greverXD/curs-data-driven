@@ -40,7 +40,6 @@ const product = ref<any>(null)
 const selectedSize =
   ref<string | null>(null)
 
-// FAVORITES
 const liked = computed(() => {
 
   if (!product.value) {
@@ -68,7 +67,7 @@ const toggleLike = () => {
   })
 }
 
-// CART
+
 const addToCart = () => {
 
   if (!selectedVariant.value) {
@@ -84,7 +83,6 @@ const addToCart = () => {
   )
 }
 
-// LOAD PRODUCT
 onMounted(async () => {
 
   try {
@@ -128,7 +126,6 @@ onMounted(async () => {
 
 })
 
-// SELECTED VARIANT
 const selectedVariant =
   computed(() => {
 
@@ -183,7 +180,6 @@ const selectedVariant =
         "
       >
 
-        <!-- GALLERY -->
         <ProductGallery
           v-if="selectedVariant"
           :images="[
@@ -193,7 +189,7 @@ const selectedVariant =
 
         <div>
 
-          <!-- INFO -->
+  
           <ProductInfo
             v-if="
               product &&
@@ -211,7 +207,6 @@ const selectedVariant =
             "
           />
 
-          <!-- ACTIONS -->
           <div
             class="
               mt-8
@@ -223,7 +218,6 @@ const selectedVariant =
             "
           >
 
-            <!-- CART -->
             <button
               @click="addToCart"
               class="
@@ -242,7 +236,6 @@ const selectedVariant =
               Добавить в корзину
             </button>
 
-            <!-- FAVORITE -->
             <button
               @click="toggleLike"
               class="

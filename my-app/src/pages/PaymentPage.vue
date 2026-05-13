@@ -1,5 +1,3 @@
-<!-- PaymentPage.vue -->
-
 <script setup>
 import Footer from '../widgets/Footer.vue'
 import Header from '../widgets/Header.vue'
@@ -24,7 +22,6 @@ import Header from '../widgets/Header.vue'
       "
     >
 
-      <!-- TITLE -->
       <h1
         class="
           text-3xl
@@ -36,7 +33,6 @@ import Header from '../widgets/Header.vue'
         Оплата
       </h1>
 
-      <!-- HERO -->
       <div
         class="
           bg-black
@@ -82,7 +78,6 @@ import Header from '../widgets/Header.vue'
 
       </div>
 
-      <!-- METHODS -->
       <div
         class="
           grid

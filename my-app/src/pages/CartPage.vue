@@ -29,17 +29,14 @@ const goToCatalog = () => {
       "
     >
 
-      <!-- ICON -->
       <div class="text-6xl mb-6">
         🛒
       </div>
 
-      <!-- TITLE -->
       <h1 class="text-2xl md:text-4xl font-bold mb-4">
         Ваша корзина пуста
       </h1>
 
-      <!-- TEXT -->
       <p
         class="
           text-gray-500
@@ -51,7 +48,6 @@ const goToCatalog = () => {
         Добавьте товары, чтобы начать покупки
       </p>
 
-      <!-- BUTTON -->
       <button
         @click="goToCatalog"
         class="

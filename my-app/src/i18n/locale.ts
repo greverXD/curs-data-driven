@@ -22,7 +22,6 @@ export const detectLocale = async () => {
   }
 
   try {
-    // browser language
     const browserLang = navigator.language.toLowerCase()
 
     if (browserLang.startsWith('ru')) {
@@ -30,7 +29,6 @@ export const detectLocale = async () => {
       return
     }
 
-    // ip fallback
     const response = await fetch('https://ipwho.is/')
     const data = await response.json()
 

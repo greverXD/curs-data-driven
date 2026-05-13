@@ -1,5 +1,3 @@
-<!-- OrdersAdminPage.vue -->
-
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import api from "../../api/axios"
@@ -51,7 +49,6 @@ onMounted(loadOrders)
 
   <div>
 
-    <!-- HEADER -->
     <div
       class="
         flex
@@ -99,7 +96,6 @@ onMounted(loadOrders)
 
     </div>
 
-    <!-- MOBILE CARDS -->
     <div class="space-y-4 md:hidden">
 
       <div
@@ -145,7 +141,6 @@ onMounted(loadOrders)
 
     </div>
 
-    <!-- DESKTOP TABLE -->
     <div
       class="
         hidden
@@ -226,7 +221,6 @@ onMounted(loadOrders)
 
     </div>
 
-    <!-- DETAILS -->
     <div
       v-for="order in orders"
       :key="order.id + '-details'"
@@ -272,7 +266,6 @@ onMounted(loadOrders)
 
       </div>
 
-      <!-- ITEMS -->
       <div class="mt-6">
 
         <h3 class="font-bold mb-3">
@@ -313,7 +306,6 @@ onMounted(loadOrders)
 
     </div>
 
-    <!-- PAGINATION -->
     <div
       class="
         flex

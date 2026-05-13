@@ -67,10 +67,8 @@ const discountedPrice =
       "
     >
 
-      <!-- IMAGE -->
       <div class="relative overflow-hidden rounded-xl">
 
-        <!-- DISCOUNT -->
         <div
           v-if="
             (props.discountPercent || 0) > 0
@@ -93,7 +91,6 @@ const discountedPrice =
           -{{ props.discountPercent }}%
         </div>
 
-        <!-- IMAGE -->
         <img
           :src="props.image"
           class="
@@ -107,7 +104,6 @@ const discountedPrice =
           "
         />
 
-        <!-- LIKE -->
         <button
           @click.stop="toggleLike"
           class="
@@ -139,7 +135,6 @@ const discountedPrice =
 
       </div>
 
-      <!-- TITLE -->
       <h3
         class="
           mt-4
@@ -151,7 +146,6 @@ const discountedPrice =
         {{ props.title }}
       </h3>
 
-      <!-- PRICE -->
       <div
         class="
           flex
@@ -162,7 +156,6 @@ const discountedPrice =
         "
       >
 
-        <!-- NEW PRICE -->
         <p
           class="
             font-bold
@@ -172,7 +165,6 @@ const discountedPrice =
           ${{ discountedPrice }}
         </p>
 
-        <!-- OLD PRICE -->
         <p
           v-if="
             (props.discountPercent || 0) > 0

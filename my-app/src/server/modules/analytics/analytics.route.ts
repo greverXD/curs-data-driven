@@ -20,7 +20,6 @@ router.post('/event', async (req, res) => {
       productId
     } = req.body
 
-    // 🔐 optional auth
     const authHeader =
       req.headers.authorization
 
@@ -40,17 +39,14 @@ router.post('/event', async (req, res) => {
       }
     }
 
-    // 🚫 не считаем admin
     if (user?.role === 'ADMIN') {
       return res.sendStatus(200)
     }
 
-    // 🚫 не считаем admin routes
     if (page?.startsWith('/admin')) {
       return res.sendStatus(200)
     }
 
-    // 🌍 ip
     const forwarded =
       req.headers['x-forwarded-for']
 
@@ -59,7 +55,6 @@ router.post('/event', async (req, res) => {
       : forwarded?.split(',')[0] ||
         req.socket.remoteAddress
 
-    // 📊 analytics
     await prisma.analyticsEvent.create({
       data: {
         type,

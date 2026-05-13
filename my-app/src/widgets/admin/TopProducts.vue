@@ -1,5 +1,3 @@
-<!-- TopProducts.vue -->
-
 <script setup lang="ts">
 defineProps<{
   products: {

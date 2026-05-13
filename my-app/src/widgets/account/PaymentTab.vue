@@ -2,7 +2,6 @@
 
   <div>
 
-    <!-- HEADER -->
     <div class="mb-6">
 
       <h2 class="text-2xl font-bold">
@@ -15,7 +14,6 @@
 
     </div>
 
-    <!-- EMPTY -->
     <div
       class="
         border

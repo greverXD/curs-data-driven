@@ -19,12 +19,10 @@ passport.use(
           return done(new Error('No email'), undefined)
         }
 
-        // 🔍 ищем пользователя
         let user = await prisma.user.findUnique({
           where: { email }
         })
 
-        // ➕ если нет — создаём
         if (!user) {
           user = await prisma.user.create({
             data: {
@@ -35,7 +33,6 @@ passport.use(
           })
         }
 
-        // 🔑 генерим JWT
 const token = jwt.sign(
   {
     userId: user.id,
@@ -45,7 +42,6 @@ const token = jwt.sign(
   { expiresIn: '7d' }
 )
 
-        // 🚀 отдаём в callback
         done(null, { user, token })
       } catch (e) {
         done(e, false)

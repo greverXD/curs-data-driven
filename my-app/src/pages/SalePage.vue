@@ -31,7 +31,6 @@ onMounted(async () => {
       "
     >
 
-      <!-- TITLE -->
       <div class="mb-8 md:mb-10">
 
         <h1 class="text-3xl md:text-5xl font-bold">
@@ -44,7 +43,6 @@ onMounted(async () => {
 
       </div>
 
-      <!-- PRODUCTS -->
       <div
         class="
           grid

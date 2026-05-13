@@ -15,12 +15,10 @@ watch(isSidebarOpen, (val) => {
 
   <div class="min-h-screen bg-[#f5f7fb] flex">
 
-    <!-- DESKTOP SIDEBAR -->
     <div class="hidden lg:block">
       <AdminSidebar />
     </div>
 
-    <!-- MOBILE OVERLAY -->
     <transition name="fade">
 
       <div
@@ -31,7 +29,6 @@ watch(isSidebarOpen, (val) => {
 
     </transition>
 
-    <!-- MOBILE SIDEBAR -->
     <transition name="slide">
 
       <div
@@ -43,7 +40,6 @@ watch(isSidebarOpen, (val) => {
 
     </transition>
 
-    <!-- CONTENT -->
     <div class="flex-1 flex flex-col overflow-hidden">
 
       <AdminTopbar

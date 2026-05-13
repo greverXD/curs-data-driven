@@ -1,5 +1,3 @@
-<!-- MarketPage.vue -->
-
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import api from '../../api/axios'
