@@ -1,18 +1,23 @@
 import dotenv from 'dotenv'
+import app from './app'
+import { connectRedis } from './config/redis'
 
 dotenv.config()
 
-console.log(
-  'CLOUDINARY:',
-  process.env.CLOUDINARY_CLOUD_NAME
-)
-
-import app from './app'
-
 const PORT = process.env.PORT || 3000
 
-app.listen(PORT, () => {
-  console.log(
-    `Server running on http://localhost:${PORT}`
-  )
-})
+const start = async () => {
+  try {
+    await connectRedis()
+
+    app.listen(PORT, () => {
+      console.log(
+        `Server running on http://localhost:${PORT}`
+      )
+    })
+  } catch (error) {
+    console.error('Server startup error:', error)
+  }
+}
+
+start()

@@ -1,6 +1,25 @@
 import prisma from '../../config/db'
-
+import { redis } from '../../config/redis'
 export const getDashboard = async () => {
+  const cacheKey = 'analytics_dashboard'
+
+  try {
+    const cachedDashboard =
+      await redis.get(cacheKey)
+
+    if (cachedDashboard) {
+      console.log('Redis HIT Dashboard')
+
+      return JSON.parse(cachedDashboard)
+    }
+  } catch (error) {
+    console.error(
+      'Redis GET error:',
+      error
+    )
+  }
+
+  console.log('Redis MISS Dashboard')
   const now = new Date()
 
   const last7Days = new Date()
@@ -469,54 +488,74 @@ const topPages = topPagesRaw.map(item => ({
 }))
 
 
-  return {
-    visits,
-    orders,
-    users,
+const dashboard = {
+  visits,
+  orders,
+  users,
 
-    stats: {
-      totalUsers,
-      totalOrders,
-      totalVisits,
-      revenue: revenue._sum.total || 0
-    },
+  stats: {
+    totalUsers,
+    totalOrders,
+    totalVisits,
+    revenue: revenue._sum.total || 0
+  },
 
-    funnel: {
-      pageViews,
-      productViews,
-      addToCart,
-      orders: orderCreated
-    },
+  funnel: {
+    pageViews,
+    productViews,
+    addToCart,
+    orders: orderCreated
+  },
 
-    market: {
-      topCategories,
-      conversion,
-      averageOrderValue,
-      topSizes
-    },
-    customers: {
-  latestUsers,
-  activeUsers,
+  market: {
+    topCategories,
+    conversion,
+    averageOrderValue,
+    topSizes
+  },
 
-  analytics: {
-    chromeUsers,
-    mobileUsers
-  }
-},
-geography: {
-  browsers,
-  devices,
-  os
-},
-heatmap: {
-  topPages
-},
-activity: recentActivity,
+  customers: {
+    latestUsers,
+    activeUsers,
 
-    visitsByHour,
+    analytics: {
+      chromeUsers,
+      mobileUsers
+    }
+  },
 
-    topProducts,
+  geography: {
+    browsers,
+    devices,
+    os
+  },
 
-    recentOrders
-  }
+  heatmap: {
+    topPages
+  },
+
+  activity: recentActivity,
+
+  visitsByHour,
+
+  topProducts,
+
+  recentOrders
+}
+try {
+  await redis.set(
+    cacheKey,
+    JSON.stringify(dashboard),
+    {
+      EX: 300
+    }
+  )
+} catch (error) {
+  console.error(
+    'Redis SET error:',
+    error
+  )
+}
+
+return dashboard
 }

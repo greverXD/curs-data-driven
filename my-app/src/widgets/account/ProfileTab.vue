@@ -11,7 +11,6 @@ const email = ref(auth.user?.email || '')
 
   <div>
 
-    <!-- HEADER -->
     <div class="mb-6">
 
       <h2 class="text-2xl font-bold">
@@ -24,7 +23,6 @@ const email = ref(auth.user?.email || '')
 
     </div>
 
-    <!-- FORM -->
     <div class="space-y-5 max-w-xl">
 
       <div>

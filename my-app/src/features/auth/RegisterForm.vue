@@ -421,18 +421,7 @@ const handleGoogleLogin = () => {
         Google
       </button>
 
-      <button
-        class="
-          flex-1
-          border
-          py-3
-          rounded-xl
-          transition
-          hover:bg-gray-100
-        "
-      >
-        Instagram
-      </button>
+
 
     </div>
 

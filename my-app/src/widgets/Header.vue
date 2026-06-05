@@ -68,10 +68,8 @@ watch(isMenuOpen, (val) => {
 
       </div>
 
-      <!-- RIGHT -->
       <div class="flex items-center gap-4 text-xl">
 
-        <!-- DESKTOP -->
         <div class="hidden md:flex items-center gap-4">
 
           <button class="hover:scale-110 transition">
@@ -100,7 +98,6 @@ watch(isMenuOpen, (val) => {
 
         </div>
 
-        <!-- CART -->
         <button
           @click="cart.openCart()"
           class="relative hover:scale-110 transition"
@@ -126,7 +123,6 @@ watch(isMenuOpen, (val) => {
 
         </button>
 
-        <!-- BURGER -->
         <button
           class="md:hidden text-3xl"
           @click="isMenuOpen = true"
@@ -138,7 +134,6 @@ watch(isMenuOpen, (val) => {
 
     </div>
 
-    <!-- OVERLAY -->
     <transition name="fade">
 
       <div
@@ -149,7 +144,6 @@ watch(isMenuOpen, (val) => {
 
     </transition>
 
-    <!-- MOBILE MENU -->
     <transition name="slide">
 
       <div
@@ -169,7 +163,6 @@ watch(isMenuOpen, (val) => {
         "
       >
 
-        <!-- TOP -->
         <div class="flex items-center justify-between mb-10">
 
           <h2 class="text-2xl font-bold">
@@ -185,7 +178,6 @@ watch(isMenuOpen, (val) => {
 
         </div>
 
-        <!-- NAV -->
         <nav class="flex flex-col gap-6 text-lg">
 
           <router-link to="/" @click="closeMenu">

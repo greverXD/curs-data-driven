@@ -24,7 +24,6 @@ onMounted(async () => {
       "
     >
 
-      <!-- CATEGORIES -->
       <div
         class="
           bg-white
@@ -59,7 +58,6 @@ onMounted(async () => {
 
       </div>
 
-      <!-- CONVERSION -->
       <div
         class="
           bg-white
@@ -111,7 +109,6 @@ onMounted(async () => {
 
       </div>
 
-      <!-- AVG ORDER -->
       <div
         class="
           bg-white
@@ -138,7 +135,6 @@ onMounted(async () => {
 
       </div>
 
-      <!-- SIZES -->
       <div
         class="
           bg-white
