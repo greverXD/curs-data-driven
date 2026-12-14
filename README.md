@@ -33,4 +33,4 @@ Front: vue, ts, pinia, tailwind, i18n
 Back: node js, express, ts, prisma, postgresql, redis, jwt, google auth, nodemailer
 Infrastructure: render, railway redis, neon, cloudinary
 
-https://darling-rugelach-9a5a9a.netlify.app/
+https://greverxd-shop.netlify.app/
