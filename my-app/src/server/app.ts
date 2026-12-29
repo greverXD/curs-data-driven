@@ -17,7 +17,7 @@ const app = express()
 app.use(cors({
   origin: [
     'http://localhost:5173',
-    'https://darling-rugelach-9a5a9a.netlify.app'
+    'https://greverxd-shop.netlify.app'
   ],
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
