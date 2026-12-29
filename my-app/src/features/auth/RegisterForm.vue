@@ -188,6 +188,31 @@ const handleGoogleLogin = () => {
         Регистрация
       </h2>
 
+      <p
+        class="
+          mb-6
+          rounded-xl
+          border
+          border-amber-200
+          bg-amber-50
+          px-4 py-3
+          text-sm
+          text-amber-900
+        "
+      >
+        На демо-сервере письма с кодом подтверждения не приходят:
+        бесплатный хостинг блокирует отправку почты.
+        Чтобы посмотреть магазин, войдите через Google или
+        <span
+          @click="emit('switch')"
+          class="
+            font-medium
+            underline
+            cursor-pointer
+          "
+        >демо-аккаунт</span>.
+      </p>
+
       <form
         @submit.prevent="handleRegister"
       >

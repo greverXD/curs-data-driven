@@ -12,6 +12,9 @@ const email = ref('')
 const password = ref('')
 const loading = ref(false)
 
+const DEMO_EMAIL = 'demo@example.com'
+const DEMO_PASSWORD = 'demo1234'
+
 const handleLogin = async () => {
   if (loading.value) return
 
@@ -39,6 +42,12 @@ const handleLogin = async () => {
   } finally {
     loading.value = false
   }
+}
+
+const loginAsDemo = () => {
+  email.value = DEMO_EMAIL
+  password.value = DEMO_PASSWORD
+  handleLogin()
 }
 
 const emit = defineEmits(['switch'])
@@ -69,6 +78,55 @@ const loginWithGoogle = () => {
     >
       Вход
     </h2>
+
+    <div
+      class="
+        mb-6
+        rounded-xl
+        border
+        border-dashed
+        border-gray-300
+        bg-gray-50
+        px-4 py-3
+        text-sm
+        text-gray-600
+      "
+    >
+      <p class="font-semibold text-black mb-1">
+        Демо-доступ
+      </p>
+
+      <p>
+        Email:
+        <span class="font-mono text-black">{{ DEMO_EMAIL }}</span>
+      </p>
+
+      <p>
+        Пароль:
+        <span class="font-mono text-black">{{ DEMO_PASSWORD }}</span>
+      </p>
+
+      <button
+        type="button"
+        @click="loginAsDemo"
+        :disabled="loading"
+        class="
+          mt-3
+          w-full
+          border
+          bg-white
+          py-2
+          rounded-lg
+          font-medium
+          text-black
+          transition
+          hover:bg-gray-100
+          disabled:opacity-50
+        "
+      >
+        Войти как демо-пользователь
+      </button>
+    </div>
 
     <input
       v-model="email"
