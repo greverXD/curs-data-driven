@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatPrice } from '../../lib/pricing'
 import { onMounted, ref } from 'vue'
 import api from "../../api/axios"
 
@@ -120,7 +121,7 @@ onMounted(loadOrders)
           </p>
 
           <p>
-            ₽ {{ order.total }}
+            {{ formatPrice(order.total) }}
           </p>
 
           <p>
@@ -198,7 +199,7 @@ onMounted(loadOrders)
             </td>
 
             <td class="p-4">
-              ₽ {{ order.total }}
+              {{ formatPrice(order.total) }}
             </td>
 
             <td class="p-4">

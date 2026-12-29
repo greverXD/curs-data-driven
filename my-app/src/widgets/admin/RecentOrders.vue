@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { formatPrice } from '../../lib/pricing'
+
 defineProps<{
   orders: any[]
 }>()
@@ -61,7 +63,7 @@ defineProps<{
           shrink-0
         "
       >
-        {{ order.total }} ₽
+        {{ formatPrice(order.total) }}
       </div>
 
     </div>

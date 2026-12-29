@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { formatPrice, getDiscountPrice } from '../../lib/pricing'
+
 const props = defineProps<{
   product: any
   selectedVariant: any
@@ -28,14 +30,13 @@ defineEmits(['selectSize'])
 
   <p class="text-3xl font-bold">
     {{
-      Math.round(
-        selectedVariant?.price *
-        (
-          1 -
-          (product.discountPercent || 0) / 100
+      formatPrice(
+        getDiscountPrice(
+          selectedVariant?.price,
+          product.discountPercent || 0
         )
       )
-    }} $
+    }}
   </p>
 
   <p
@@ -46,7 +47,7 @@ defineEmits(['selectSize'])
       line-through
     "
   >
-    {{ selectedVariant?.price }} $
+    {{ formatPrice(selectedVariant?.price) }}
   </p>
 
   <div

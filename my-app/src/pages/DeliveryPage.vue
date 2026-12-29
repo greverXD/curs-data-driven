@@ -1,4 +1,5 @@
 <script setup>
+import { formatPrice, DELIVERY_PRICES } from '../lib/pricing'
 import Footer from '../widgets/Footer.vue'
 import Header from '../widgets/Header.vue'
 </script>
@@ -143,11 +144,11 @@ import Header from '../widgets/Header.vue'
             </p>
 
             <p class="text-sm text-gray-500 mt-1">
-              {{ $t('delivery.courierPrice') }}
+              {{ $t('delivery.courierPrice', { price: formatPrice(DELIVERY_PRICES.courier) }) }}
             </p>
 
             <p class="text-sm text-gray-500">
-              {{ $t('delivery.freeFrom') }}
+              {{ $t('delivery.freeFrom', { price: formatPrice(DELIVERY_PRICES.freeFrom) }) }}
             </p>
 
             <p class="text-sm text-gray-500">
@@ -161,7 +162,7 @@ import Header from '../widgets/Header.vue'
             </p>
 
             <p class="text-sm text-gray-500 mt-1">
-              {{ $t('delivery.postPrice') }}
+              {{ $t('delivery.postPrice', { price: formatPrice(DELIVERY_PRICES.post) }) }}
             </p>
 
             <p class="text-sm text-gray-500">
@@ -175,11 +176,11 @@ import Header from '../widgets/Header.vue'
             </p>
 
             <p class="text-sm text-gray-500 mt-1">
-              {{ $t('delivery.pickupPrice') }}
+              {{ $t('delivery.pickupPrice', { price: formatPrice(DELIVERY_PRICES.pickup) }) }}
             </p>
 
             <p class="text-sm text-gray-500">
-              {{ $t('delivery.freeFrom') }}
+              {{ $t('delivery.freeFrom', { price: formatPrice(DELIVERY_PRICES.freeFrom) }) }}
             </p>
 
             <p class="text-sm text-gray-500">
@@ -210,7 +211,7 @@ import Header from '../widgets/Header.vue'
             text-sm
           "
         >
-          <li>{{ $t('delivery.termFree') }}</li>
+          <li>{{ $t('delivery.termFree', { price: formatPrice(DELIVERY_PRICES.freeFrom) }) }}</li>
           <li>{{ $t('delivery.termCod') }}</li>
           <li>{{ $t('delivery.termFitting') }}</li>
           <li>{{ $t('delivery.termSms') }}</li>

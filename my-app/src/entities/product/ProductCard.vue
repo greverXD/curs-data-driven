@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatPrice } from '../../lib/pricing'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 
@@ -162,7 +163,7 @@ const discountedPrice =
             text-xl
           "
         >
-          ${{ discountedPrice }}
+          {{ formatPrice(discountedPrice) }}
         </p>
 
         <p
@@ -175,7 +176,7 @@ const discountedPrice =
             text-sm
           "
         >
-          ${{ props.price }}
+          {{ formatPrice(props.price) }}
         </p>
 
       </div>

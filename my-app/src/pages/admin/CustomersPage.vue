@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatPrice } from '../../lib/pricing'
 import { onMounted, ref } from 'vue'
 import api from '../../api/axios'
 
@@ -104,7 +105,7 @@ onMounted(async () => {
           </p>
 
           <p>
-            {{ $t('admin.customers.totalSpent', { sum: user.totalSpent }) }}
+            {{ $t('admin.customers.totalSpent', { sum: formatPrice(user.totalSpent) }) }}
           </p>
 
         </div>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatPrice } from '../../lib/pricing'
 import { categoryLabel } from '../../lib/categories'
 import { onMounted, ref } from 'vue'
 import api from '../../api/axios'
@@ -131,7 +132,7 @@ onMounted(async () => {
             break-words
           "
         >
-          ₽ {{ data.market.averageOrderValue.toFixed(0) }}
+          {{ formatPrice(Math.round(data.market.averageOrderValue)) }}
         </p>
 
       </div>

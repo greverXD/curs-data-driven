@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { getDiscountPrice } from '../../lib/pricing'
+import { formatPrice, getDiscountPrice } from '../../lib/pricing'
 import api from '../../api/axios'
 import { CATEGORIES, categoryLabel } from '../../lib/categories'
 import { useI18n } from 'vue-i18n'
@@ -425,12 +425,14 @@ const uploadImage = async (
             </div>
 
             <div>
-              ₽ {{
-  getDiscountPrice(
-    variant.price,
-    product.discountPercent
-  )
-}}
+              {{
+                formatPrice(
+                  getDiscountPrice(
+                    variant.price,
+                    product.discountPercent
+                  )
+                )
+              }}
             </div>
 
             <div>

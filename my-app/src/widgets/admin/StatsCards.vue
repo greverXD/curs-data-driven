@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { formatPrice } from '../../lib/pricing'
+
 const props = defineProps<{
   stats: {
     totalUsers: number
@@ -18,7 +20,7 @@ const props = defineProps<{
 const cards = [
   {
     title: 'admin.stats.revenue',
-    value: `₽ ${props.stats.revenue.toLocaleString()}`
+    value: formatPrice(props.stats.revenue)
   },
   {
     title: 'admin.stats.orders',

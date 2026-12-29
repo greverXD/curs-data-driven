@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatPrice } from '../lib/pricing'
 import { useCartStore } from '../store/cart';
 import { ref } from 'vue'
 import api from '../api/axios'
@@ -78,7 +79,7 @@ const cart = useCartStore()
       <p class="font-semibold">{{ item.title }}</p>
 
       <p class="text-sm text-gray-500">
-        {{ item.price }} ₽ × {{ item.quantity }}
+        {{ formatPrice(item.price) }} × {{ item.quantity }}
       </p>
 
       <div class="flex items-center gap-2 mt-2">
@@ -110,7 +111,7 @@ const cart = useCartStore()
 </div>
 
     <div class="p-4 border-t">
-      <p class="mb-2">{{ $t('cart.total', { total: cart.totalPrice }) }}</p>
+      <p class="mb-2">{{ $t('cart.total', { total: formatPrice(cart.totalPrice) }) }}</p>
       <div class="space-y-3 mb-4">
 
   <input

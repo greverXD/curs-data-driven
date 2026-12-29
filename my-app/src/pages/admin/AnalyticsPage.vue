@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatPrice } from '../../lib/pricing'
 import { onMounted, ref } from 'vue'
 import api from '../../api/axios'
 import { useI18n } from 'vue-i18n'
@@ -180,7 +181,7 @@ const getActionText = (type: string) =>
         >
           <span>{{ item.date }}</span>
 
-          <span>₽ {{ item.revenue }}</span>
+          <span>{{ formatPrice(item.revenue) }}</span>
         </div>
 
       </div>
