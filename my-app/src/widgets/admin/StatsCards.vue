@@ -17,31 +17,31 @@ const props = defineProps<{
 
 const cards = [
   {
-    title: 'Выручка',
+    title: 'admin.stats.revenue',
     value: `₽ ${props.stats.revenue.toLocaleString()}`
   },
   {
-    title: 'Заказы',
+    title: 'admin.stats.orders',
     value: props.stats.totalOrders.toLocaleString()
   },
   {
-    title: 'Пользователи',
+    title: 'admin.stats.users',
     value: props.stats.totalUsers.toLocaleString()
   },
   {
-    title: 'Посещения',
+    title: 'admin.stats.visits',
     value: props.stats.totalVisits.toLocaleString()
   },
   {
-    title: 'Просмотры товаров',
+    title: 'admin.stats.productViews',
     value: props.funnel.productViews.toLocaleString()
   },
   {
-    title: 'Добавлено в корзину',
+    title: 'admin.stats.addedToCart',
     value: props.funnel.addToCart.toLocaleString()
   },
   {
-    title: 'Оформлено заказов',
+    title: 'admin.stats.ordersPlaced',
     value: props.funnel.orders.toLocaleString()
   }
 ]
@@ -80,7 +80,7 @@ const cards = [
           text-sm
         "
       >
-        {{ item.title }}
+        {{ $t(item.title) }}
       </p>
 
       <h3

@@ -1,49 +1,24 @@
-import { i18n } from "./index"
+export type Locale = 'ru' | 'en'
 
-const CIS_COUNTRIES = [
-  'RU',
-  'BY',
-  'KZ',
-  'UA',
-  'UZ',
-  'KG',
-  'TJ',
-  'AM',
-  'AZ',
-  'MD'
-]
+export const LOCALES: Locale[] = ['ru', 'en']
 
-export const detectLocale = async () => {
-  const savedLocale = localStorage.getItem('locale') as 'en' | 'ru' | null
+const STORAGE_KEY = 'locale'
 
-  if (savedLocale) {
-    i18n.global.locale.value = savedLocale
-    return
+export const getInitialLocale = (): Locale => {
+  const saved = localStorage.getItem(STORAGE_KEY)
+
+  if (saved === 'ru' || saved === 'en') {
+    return saved
   }
 
-  try {
-    const browserLang = navigator.language.toLowerCase()
+  const browserLang = navigator.language.toLowerCase()
 
-    if (browserLang.startsWith('ru')) {
-      i18n.global.locale.value = 'ru'
-      return
-    }
+  return ['ru', 'be', 'uk'].some((lang) => browserLang.startsWith(lang))
+    ? 'ru'
+    : 'en'
+}
 
-    const response = await fetch('https://ipwho.is/')
-    const data = await response.json()
-
-    const countryCode = data.country_code
-
-    if (CIS_COUNTRIES.includes(countryCode)) {
-      i18n.global.locale.value = 'ru'
-    } else {
-      i18n.global.locale.value = 'en'
-    }
-
-    localStorage.setItem('locale', i18n.global.locale.value)
-  } catch (error) {
-    console.error(error)
-
-    i18n.global.locale.value = 'en'
-  }
+export const saveLocale = (locale: Locale) => {
+  localStorage.setItem(STORAGE_KEY, locale)
+  document.documentElement.lang = locale
 }

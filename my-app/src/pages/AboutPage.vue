@@ -28,20 +28,10 @@ const toggle = (index: number) => {
       : index
 }
 
-const faqs = [
-  {
-    q: 'Как оформить заказ?',
-    a: 'Выберите товар, добавьте его в корзину и перейдите к оформлению.'
-  },
-  {
-    q: 'Какие способы оплаты доступны?',
-    a: 'Мы принимаем банковские карты, Apple Pay и Google Pay.'
-  },
-  {
-    q: 'Сколько стоит доставка?',
-    a: 'Стоимость зависит от региона.'
-  }
-]
+const faqs = ['order', 'payment', 'delivery'].map((id) => ({
+  q: `faq.items.${id}.q`,
+  a: `faq.items.${id}.a`
+}))
 </script>
 
 <template>
@@ -71,7 +61,7 @@ const faqs = [
           mb-8
         "
       >
-        Часто задаваемые вопросы
+        {{ $t('faq.title') }}
       </h1>
 
       <div class="space-y-4">
@@ -107,7 +97,7 @@ const faqs = [
                 md:text-base
               "
             >
-              {{ item.q }}
+              {{ $t(item.q) }}
             </p>
 
             <span class="text-2xl shrink-0">
@@ -126,7 +116,7 @@ const faqs = [
                 leading-7
               "
             >
-              {{ item.a }}
+              {{ $t(item.a) }}
             </p>
 
           </transition>
@@ -154,11 +144,11 @@ const faqs = [
         <div>
 
           <h2 class="text-2xl font-bold mb-2">
-            Не нашли ответ?
+            {{ $t('faq.notFound') }}
           </h2>
 
           <p class="text-gray-400">
-            Свяжитесь с нами
+            {{ $t('faq.contactUs') }}
           </p>
 
         </div>

@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import api from '../../api/axios'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const data = ref<any>(null)
 
@@ -20,24 +23,12 @@ onMounted(async () => {
   }
 })
 
-const getActionText = (type: string) => {
-  switch (type) {
-    case 'PAGE_VIEW':
-      return 'viewed page'
+const KNOWN_ACTIONS = ['PAGE_VIEW', 'PRODUCT_VIEW', 'ADD_TO_CART', 'ORDER_CREATED']
 
-    case 'PRODUCT_VIEW':
-      return 'viewed product'
-
-    case 'ADD_TO_CART':
-      return 'added to cart'
-
-    case 'ORDER_CREATED':
-      return 'created order'
-
-    default:
-      return type
-  }
-}
+const getActionText = (type: string) =>
+  KNOWN_ACTIONS.includes(type)
+    ? t(`admin.analytics.action.${type}`)
+    : type
 </script>
 
 <template>
@@ -46,7 +37,7 @@ const getActionText = (type: string) => {
     v-if="loading"
     class="text-center py-20 text-gray-500"
   >
-    Загрузка аналитики...
+    {{ $t('admin.analytics.loading') }}
   </div>
 
 
@@ -75,7 +66,7 @@ const getActionText = (type: string) => {
       >
 
         <h2 class="text-2xl font-bold mb-6">
-          Funnel
+          {{ $t('admin.analytics.funnel') }}
         </h2>
 
         <div class="space-y-4">
@@ -88,7 +79,7 @@ const getActionText = (type: string) => {
               text-sm md:text-base
             "
           >
-            <span>PAGE_VIEW</span>
+            <span>{{ $t('admin.events.pageView') }}</span>
             <span>{{ data.funnel.pageViews }}</span>
           </div>
 
@@ -100,7 +91,7 @@ const getActionText = (type: string) => {
               text-sm md:text-base
             "
           >
-            <span>PRODUCT_VIEW</span>
+            <span>{{ $t('admin.events.productView') }}</span>
             <span>{{ data.funnel.productViews }}</span>
           </div>
 
@@ -112,7 +103,7 @@ const getActionText = (type: string) => {
               text-sm md:text-base
             "
           >
-            <span>ADD_TO_CART</span>
+            <span>{{ $t('admin.events.addToCart') }}</span>
             <span>{{ data.funnel.addToCart }}</span>
           </div>
 
@@ -124,7 +115,7 @@ const getActionText = (type: string) => {
               text-sm md:text-base
             "
           >
-            <span>ORDER_CREATED</span>
+            <span>{{ $t('admin.events.orders') }}</span>
             <span>{{ data.funnel.orders }}</span>
           </div>
 
@@ -143,7 +134,7 @@ const getActionText = (type: string) => {
       >
 
         <h2 class="text-2xl font-bold mb-6">
-          Visits by hour
+          {{ $t('admin.analytics.visitsByHour') }}
         </h2>
 
         <div
@@ -173,7 +164,7 @@ const getActionText = (type: string) => {
       >
 
         <h2 class="text-2xl font-bold mb-6">
-          Revenue
+          {{ $t('admin.analytics.revenue') }}
         </h2>
 
         <div
@@ -205,7 +196,7 @@ const getActionText = (type: string) => {
       >
 
         <h2 class="text-2xl font-bold mb-6">
-          Activity Timeline
+          {{ $t('admin.analytics.timeline') }}
         </h2>
 
         <div
@@ -227,7 +218,7 @@ const getActionText = (type: string) => {
 
           <p>
             {{
-              event.user?.email || 'Guest'
+              event.user?.email || $t('admin.analytics.guest')
             }}
 
             {{ getActionText(event.type) }}
@@ -254,7 +245,7 @@ const getActionText = (type: string) => {
     >
 
       <h2 class="text-2xl font-bold mb-6">
-        Heatmap
+        {{ $t('admin.analytics.heatmap') }}
       </h2>
 
       <div

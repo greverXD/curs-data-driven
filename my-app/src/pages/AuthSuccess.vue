@@ -2,6 +2,9 @@
 import { useRoute, useRouter } from 'vue-router'
 import { onMounted, ref } from 'vue'
 import { useAuthStore } from '../store/auth'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const route = useRoute()
 const router = useRouter()
@@ -17,7 +20,7 @@ onMounted(() => {
   const id = route.query.id as string
 
   if (!token) {
-    error.value = 'Ошибка авторизации'
+    error.value = t('authSuccess.error')
     loading.value = false
     return
   }
@@ -84,11 +87,11 @@ onMounted(() => {
         ></div>
 
         <h2 class="text-lg font-semibold">
-          Вход через Google
+          {{ $t('authSuccess.title') }}
         </h2>
 
         <p class="text-sm text-zinc-400 text-center">
-          Подождите, авторизуем вас...
+          {{ $t('authSuccess.wait') }}
         </p>
 
       </div>
@@ -105,7 +108,7 @@ onMounted(() => {
       >
 
         <h2 class="text-lg font-semibold text-red-400">
-          Ошибка
+          {{ $t('authSuccess.errorTitle') }}
         </h2>
 
         <p class="text-sm text-zinc-400">
@@ -124,7 +127,7 @@ onMounted(() => {
             transition
           "
         >
-          Назад
+          {{ $t('authSuccess.back') }}
         </button>
 
       </div>

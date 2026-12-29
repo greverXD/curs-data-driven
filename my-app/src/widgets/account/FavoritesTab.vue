@@ -23,7 +23,7 @@ const favoritesStore =
         py-10
       "
     >
-      Нет избранных товаров
+      {{ $t('account.favorites.empty') }}
     </div>
 
     <div

@@ -53,14 +53,14 @@ const cart = useCartStore()
     :class="cart.isOpen ? 'translate-x-0' : 'translate-x-full'"
   >
     <div class="flex justify-between items-center p-4 border-b">
-      <h2 class="text-xl font-bold">Корзина</h2>
+      <h2 class="text-xl font-bold">{{ $t('cart.title') }}</h2>
       <button @click="cart.closeCart()">✕</button>
     </div>
 
     <div class="p-4 flex-1 overflow-y-auto">
 
   <div v-if="cart.items.length === 0" class="text-center text-gray-400">
-    Корзина пуста
+    {{ $t('cart.empty') }}
   </div>
 
   <div
@@ -110,30 +110,30 @@ const cart = useCartStore()
 </div>
 
     <div class="p-4 border-t">
-      <p class="mb-2">Итого: {{ cart.totalPrice }} ₽</p>
+      <p class="mb-2">{{ $t('cart.total', { total: cart.totalPrice }) }}</p>
       <div class="space-y-3 mb-4">
 
   <input
     v-model="customerName"
-    placeholder="Ваше имя"
+    :placeholder="$t('cart.name')"
     class="w-full border p-3 rounded"
   />
 
   <input
     v-model="phone"
-    placeholder="Телефон"
+    :placeholder="$t('cart.phone')"
     class="w-full border p-3 rounded"
   />
 
   <input
     v-model="address"
-    placeholder="Адрес доставки"
+    :placeholder="$t('cart.address')"
     class="w-full border p-3 rounded"
   />
 
   <textarea
     v-model="comment"
-    placeholder="Комментарий"
+    :placeholder="$t('cart.comment')"
     class="w-full border p-3 rounded"
   />
 
@@ -142,11 +142,11 @@ const cart = useCartStore()
     class="w-full border p-3 rounded"
   >
     <option value="CARD">
-      💳 Карта
+      {{ $t('cart.payCard') }}
     </option>
 
     <option value="CASH">
-      💵 Наличными
+      {{ $t('cart.payCash') }}
     </option>
   </select>
 
@@ -157,11 +157,11 @@ const cart = useCartStore()
   class="w-full bg-black text-white p-3 rounded"
 >
   <span v-if="loading">
-    Оформление...
+    {{ $t('cart.checkingOut') }}
   </span>
 
   <span v-else>
-    Оформить заказ
+    {{ $t('cart.checkout') }}
   </span>
 </button>
 
@@ -169,7 +169,7 @@ const cart = useCartStore()
   v-if="success"
   class="text-green-600 text-center mt-3"
 >
-  Заказ успешно оформлен
+  {{ $t('cart.success') }}
 </p>
     </div>
     

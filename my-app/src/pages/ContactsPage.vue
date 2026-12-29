@@ -43,7 +43,7 @@ const submit = () => {
           mb-8
         "
       >
-        Контакты
+        {{ $t('contacts.title') }}
       </h1>
 
       <div
@@ -73,14 +73,14 @@ const submit = () => {
                 mb-4
               "
             >
-              Свяжитесь с нами
+              {{ $t('contacts.getInTouch') }}
             </h2>
 
             <div class="space-y-4 text-gray-700">
 
               <div>
                 <p class="font-medium">
-                  📞 Телефон
+                  {{ $t('contacts.phone') }}
                 </p>
 
                 <p>+7 (495) 123-45-67</p>
@@ -88,7 +88,7 @@ const submit = () => {
 
               <div>
                 <p class="font-medium">
-                  ✉ Email
+                  {{ $t('contacts.email') }}
                 </p>
 
                 <p>info@fashion.ru</p>
@@ -96,10 +96,10 @@ const submit = () => {
 
               <div>
                 <p class="font-medium">
-                  📍 Адрес
+                  {{ $t('contacts.address') }}
                 </p>
 
-                <p>Москва</p>
+                <p>{{ $t('contacts.city') }}</p>
               </div>
 
             </div>
@@ -124,14 +124,14 @@ const submit = () => {
               mb-4
             "
           >
-            Напишите нам
+            {{ $t('contacts.writeUs') }}
           </h2>
 
           <div class="space-y-4">
 
             <input
               v-model="form.name"
-              placeholder="Ваше имя"
+              :placeholder="$t('contacts.namePlaceholder')"
               class="
                 w-full
                 border
@@ -170,7 +170,7 @@ const submit = () => {
 
             <textarea
               v-model="form.message"
-              placeholder="Сообщение..."
+              :placeholder="$t('contacts.messagePlaceholder')"
               class="
                 w-full
                 border
@@ -196,7 +196,7 @@ const submit = () => {
                 active:scale-[0.98]
               "
             >
-              Отправить сообщение
+              {{ $t('contacts.send') }}
             </button>
 
           </div>

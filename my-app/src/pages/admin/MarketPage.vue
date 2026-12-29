@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { categoryLabel } from '../../lib/categories'
 import { onMounted, ref } from 'vue'
 import api from '../../api/axios'
 
@@ -34,7 +35,7 @@ onMounted(async () => {
       >
 
         <h2 class="text-2xl font-bold mb-4">
-          Top Categories
+          {{ $t('admin.market.topCategories') }}
         </h2>
 
         <div
@@ -48,7 +49,7 @@ onMounted(async () => {
           "
         >
 
-          <span>{{ item.category }}</span>
+          <span>{{ categoryLabel(item.category, $t) }}</span>
 
           <span class="font-semibold">
             {{ item.sold }}
@@ -68,7 +69,7 @@ onMounted(async () => {
       >
 
         <h2 class="text-2xl font-bold mb-4">
-          Conversion
+          {{ $t('admin.market.conversion') }}
         </h2>
 
         <div class="space-y-4">
@@ -82,7 +83,7 @@ onMounted(async () => {
             "
           >
 
-            <span>Product → Cart</span>
+            <span>{{ $t('admin.market.productToCart') }}</span>
 
             <span class="font-bold">
               {{ data.market.conversion.viewsToCart }}%
@@ -97,7 +98,7 @@ onMounted(async () => {
             "
           >
 
-            <span>Cart → Order</span>
+            <span>{{ $t('admin.market.cartToOrder') }}</span>
 
             <span class="font-bold">
               {{ data.market.conversion.cartToOrder }}%
@@ -119,7 +120,7 @@ onMounted(async () => {
       >
 
         <h2 class="text-2xl font-bold mb-4">
-          Average Order Value
+          {{ $t('admin.market.aov') }}
         </h2>
 
         <p
@@ -145,7 +146,7 @@ onMounted(async () => {
       >
 
         <h2 class="text-2xl font-bold mb-4">
-          Top Sizes
+          {{ $t('admin.market.topSizes') }}
         </h2>
 
         <div

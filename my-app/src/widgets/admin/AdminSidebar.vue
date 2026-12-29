@@ -3,35 +3,35 @@ defineEmits(['close'])
 
 const links = [
   {
-    title: 'Обзор',
+    title: 'admin.nav.overview',
     path: '/admin'
   },
   {
-    title: 'Рынок',
+    title: 'admin.nav.market',
     path: '/admin/market'
   },
   {
-    title: 'Заказы',
+    title: 'admin.nav.orders',
     path: '/admin/orders'
   },
   {
-    title: 'Клиенты',
+    title: 'admin.nav.customers',
     path: '/admin/customers'
   },
   {
-    title: 'География',
+    title: 'admin.nav.geography',
     path: '/admin/geography'
   },
   {
-    title: 'Аналитика',
+    title: 'admin.nav.analytics',
     path: '/admin/analytics'
   },
   {
-    title: 'Товары',
+    title: 'admin.nav.products',
     path: '/admin/products'
   },
   {
-    title: 'Настройки',
+    title: 'admin.nav.settings',
     path: '/admin/settings'
   }
 ]
@@ -64,7 +64,7 @@ const links = [
     >
 
       <h1 class="text-2xl font-bold">
-        Admin
+        {{ $t('admin.sidebarTitle') }}
       </h1>
 
       <button
@@ -102,7 +102,7 @@ const links = [
           hover:text-white
         "
       >
-        {{ link.title }}
+        {{ $t(link.title) }}
       </router-link>
 
     </nav>

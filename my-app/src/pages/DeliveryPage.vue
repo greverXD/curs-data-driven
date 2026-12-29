@@ -30,7 +30,7 @@ import Header from '../widgets/Header.vue'
           mb-8
         "
       >
-        Доставка
+        {{ $t('delivery.title') }}
       </h1>
 
       <div
@@ -59,11 +59,11 @@ import Header from '../widgets/Header.vue'
           </div>
 
           <p class="font-semibold">
-            Упаковка
+            {{ $t('delivery.packTitle') }}
           </p>
 
           <p class="text-sm text-gray-500 mt-2">
-            Надежная упаковка каждого заказа
+            {{ $t('delivery.packText') }}
           </p>
         </div>
 
@@ -82,11 +82,11 @@ import Header from '../widgets/Header.vue'
           </div>
 
           <p class="font-semibold">
-            Доставка
+            {{ $t('delivery.shipTitle') }}
           </p>
 
           <p class="text-sm text-gray-500 mt-2">
-            По всей России
+            {{ $t('delivery.shipText') }}
           </p>
         </div>
 
@@ -105,11 +105,11 @@ import Header from '../widgets/Header.vue'
           </div>
 
           <p class="font-semibold">
-            Получение
+            {{ $t('delivery.receiveTitle') }}
           </p>
 
           <p class="text-sm text-gray-500 mt-2">
-            Удобный способ получения
+            {{ $t('delivery.receiveText') }}
           </p>
         </div>
 
@@ -132,58 +132,58 @@ import Header from '../widgets/Header.vue'
             mb-6
           "
         >
-          Способы доставки
+          {{ $t('delivery.methodsTitle') }}
         </h2>
 
         <div class="space-y-6">
 
           <div>
             <p class="font-semibold">
-              Курьерская доставка
+              {{ $t('delivery.courier') }}
             </p>
 
             <p class="text-sm text-gray-500 mt-1">
-              Москва и СПб — 500 ₽
+              {{ $t('delivery.courierPrice') }}
             </p>
 
             <p class="text-sm text-gray-500">
-              Бесплатно от 5000 ₽
+              {{ $t('delivery.freeFrom') }}
             </p>
 
             <p class="text-sm text-gray-500">
-              Срок: 1–2 рабочих дня
+              {{ $t('delivery.courierTime') }}
             </p>
           </div>
 
           <div>
             <p class="font-semibold">
-              Почта России
+              {{ $t('delivery.post') }}
             </p>
 
             <p class="text-sm text-gray-500 mt-1">
-              По всей России — от 300 ₽
+              {{ $t('delivery.postPrice') }}
             </p>
 
             <p class="text-sm text-gray-500">
-              Срок: 5–14 рабочих дней
+              {{ $t('delivery.postTime') }}
             </p>
           </div>
 
           <div>
             <p class="font-semibold">
-              Пункты выдачи
+              {{ $t('delivery.pickup') }}
             </p>
 
             <p class="text-sm text-gray-500 mt-1">
-              СДЭК, Boxberry — от 250 ₽
+              {{ $t('delivery.pickupPrice') }}
             </p>
 
             <p class="text-sm text-gray-500">
-              Бесплатно от 5000 ₽
+              {{ $t('delivery.freeFrom') }}
             </p>
 
             <p class="text-sm text-gray-500">
-              Срок: 2–5 рабочих дней
+              {{ $t('delivery.pickupTime') }}
             </p>
           </div>
 
@@ -200,7 +200,7 @@ import Header from '../widgets/Header.vue'
             mb-5
           "
         >
-          Условия доставки
+          {{ $t('delivery.termsTitle') }}
         </h2>
 
         <ul
@@ -210,11 +210,11 @@ import Header from '../widgets/Header.vue'
             text-sm
           "
         >
-          <li>• Бесплатная доставка от 5000 ₽</li>
-          <li>• Оплата при получении доступна</li>
-          <li>• Возможность примерки</li>
-          <li>• SMS-уведомления</li>
-          <li>• Доставка в день заказа (до 12:00)</li>
+          <li>{{ $t('delivery.termFree') }}</li>
+          <li>{{ $t('delivery.termCod') }}</li>
+          <li>{{ $t('delivery.termFitting') }}</li>
+          <li>{{ $t('delivery.termSms') }}</li>
+          <li>{{ $t('delivery.termSameDay') }}</li>
         </ul>
 
       </div>
@@ -236,12 +236,11 @@ import Header from '../widgets/Header.vue'
             mb-4
           "
         >
-          Международная доставка
+          {{ $t('delivery.internationalTitle') }}
         </h2>
 
         <p class="text-gray-600 leading-7">
-          Доставка в страны СНГ и Европы
-          рассчитывается индивидуально.
+          {{ $t('delivery.internationalText') }}
         </p>
 
       </div>

@@ -11,6 +11,10 @@ import { useAuthStore } from '../../store/auth'
 import { useRouter } from 'vue-router'
 
 import validator from 'validator'
+import { translateServerError } from './errors'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const store = useAuthStore()
 const router = useRouter()
@@ -49,8 +53,7 @@ const validate = () => {
   let isValid = true
 
   if (!validator.isEmail(email.value)) {
-    emailError.value =
-      'Некорректный email'
+    emailError.value = t('auth.errors.invalidEmail')
 
     isValid = false
   }
@@ -59,8 +62,7 @@ const validate = () => {
     !password.value ||
     password.value.length < 6
   ) {
-    passwordError.value =
-      'Минимум 6 символов'
+    passwordError.value = t('auth.register.minPassword')
 
     isValid = false
   }
@@ -85,11 +87,9 @@ const handleRegister = async () => {
     })
 
     if (res.data.isResend) {
-      success.value =
-        'Код отправлен повторно 📩'
+      success.value = t('auth.register.codeResent')
     } else {
-      success.value =
-        'Проверьте почту 📩'
+      success.value = t('auth.register.checkEmail')
     }
 
     step.value = 'verify'
@@ -97,9 +97,11 @@ const handleRegister = async () => {
     startTimer()
 
   } catch (e: any) {
-    error.value =
-      e.response?.data?.message ||
-      'Ошибка'
+    error.value = translateServerError(
+      e.response?.data?.message,
+      t,
+      'auth.register.error'
+    )
   } finally {
     loading.value = false
   }
@@ -120,9 +122,11 @@ const handleVerify = async () => {
     router.push('/')
 
   } catch (e: any) {
-    error.value =
-      e.response?.data?.message ||
-      'Неверный код'
+    error.value = translateServerError(
+      e.response?.data?.message,
+      t,
+      'auth.errors.invalidCode'
+    )
   }
 }
 
@@ -152,8 +156,7 @@ const handleResend = async () => {
     startTimer()
 
   } catch (e) {
-    error.value =
-      'Ошибка отправки'
+    error.value = t('auth.register.sendError')
   }
 }
 
@@ -185,7 +188,7 @@ const handleGoogleLogin = () => {
           text-center
         "
       >
-        Регистрация
+        {{ $t('auth.register.title') }}
       </h2>
 
       <p
@@ -200,9 +203,7 @@ const handleGoogleLogin = () => {
           text-amber-900
         "
       >
-        На демо-сервере письма с кодом подтверждения не приходят:
-        бесплатный хостинг блокирует отправку почты.
-        Чтобы посмотреть магазин, войдите через Google или
+        {{ $t('auth.register.demoNote') }}
         <span
           @click="emit('switch')"
           class="
@@ -210,7 +211,7 @@ const handleGoogleLogin = () => {
             underline
             cursor-pointer
           "
-        >демо-аккаунт</span>.
+        >{{ $t('auth.register.demoNoteLink') }}</span>.
       </p>
 
       <form
@@ -219,7 +220,7 @@ const handleGoogleLogin = () => {
 
         <input
           v-model="name"
-          placeholder="Имя"
+          :placeholder="$t('auth.fields.name')"
           class="
             w-full
             border
@@ -234,7 +235,7 @@ const handleGoogleLogin = () => {
 
         <input
           v-model="email"
-          placeholder="Email"
+          :placeholder="$t('auth.fields.email')"
           :class="[
             'w-full px-4 py-3 mb-1 rounded-xl border outline-none transition',
             emailError
@@ -257,7 +258,7 @@ const handleGoogleLogin = () => {
         <input
           v-model="password"
           type="password"
-          placeholder="Пароль"
+          :placeholder="$t('auth.fields.password')"
           :class="[
             'w-full px-4 py-3 mb-1 rounded-xl border outline-none transition',
             passwordError
@@ -295,11 +296,11 @@ const handleGoogleLogin = () => {
         >
 
           <span v-if="loading">
-            Создание...
+            {{ $t('auth.register.creating') }}
           </span>
 
           <span v-else>
-            Создать аккаунт
+            {{ $t('auth.register.submit') }}
           </span>
 
         </button>
@@ -342,7 +343,7 @@ const handleGoogleLogin = () => {
           text-center
         "
       >
-        Подтверждение
+        {{ $t('auth.register.confirmTitle') }}
       </h2>
 
       <p
@@ -353,13 +354,12 @@ const handleGoogleLogin = () => {
           text-center
         "
       >
-        Код отправлен на
-        {{ email }}
+        {{ $t('auth.register.codeSent', { email }) }}
       </p>
 
       <input
         v-model="code"
-        placeholder="Введите код"
+        :placeholder="$t('auth.fields.code')"
         class="
           w-full
           border
@@ -385,7 +385,7 @@ const handleGoogleLogin = () => {
           active:scale-[0.98]
         "
       >
-        Подтвердить
+        {{ $t('auth.register.confirm') }}
       </button>
 
       <p
@@ -410,8 +410,7 @@ const handleGoogleLogin = () => {
       >
 
         <span v-if="!canResend">
-          Повторно через
-          {{ timer }} сек
+          {{ $t('auth.register.resendIn', { seconds: timer }) }}
         </span>
 
         <span
@@ -423,7 +422,7 @@ const handleGoogleLogin = () => {
             hover:underline
           "
         >
-          Отправить снова
+          {{ $t('auth.register.resend') }}
         </span>
 
       </p>
@@ -458,7 +457,7 @@ const handleGoogleLogin = () => {
       "
     >
 
-      Уже есть аккаунт?
+      {{ $t('auth.register.haveAccount') }}
 
       <span
         @click="emit('switch')"
@@ -468,7 +467,7 @@ const handleGoogleLogin = () => {
           hover:underline
         "
       >
-        Войти
+        {{ $t('auth.register.login') }}
       </span>
 
     </p>

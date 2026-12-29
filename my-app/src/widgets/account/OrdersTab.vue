@@ -32,11 +32,11 @@ onMounted(async () => {
     <div class="mb-6">
 
       <h2 class="text-2xl font-bold">
-        Мои заказы
+        {{ $t('account.orders.title') }}
       </h2>
 
       <p class="text-gray-500 mt-1">
-        История ваших покупок
+        {{ $t('account.orders.subtitle') }}
       </p>
 
     </div>
@@ -45,7 +45,7 @@ onMounted(async () => {
       v-if="loading"
       class="text-gray-400"
     >
-      Загрузка...
+      {{ $t('account.loading') }}
     </div>
 
     <div
@@ -63,7 +63,7 @@ onMounted(async () => {
       </div>
 
       <p class="text-gray-400">
-        Заказов пока нет
+        {{ $t('account.orders.empty') }}
       </p>
 
     </div>
@@ -100,7 +100,7 @@ onMounted(async () => {
           <div>
 
             <p class="font-semibold text-lg">
-              Заказ #{{ order.id.slice(0, 6) }}
+              {{ $t('account.orders.order', { id: order.id.slice(0, 6) }) }}
             </p>
 
             <p class="text-gray-400 text-sm mt-1">
@@ -119,7 +119,7 @@ onMounted(async () => {
               w-fit
             "
           >
-            {{ order.status || 'Оплачен' }}
+            {{ $t('orderStatus.' + (order.status || 'PAID')) }}
           </div>
 
         </div>
@@ -134,7 +134,7 @@ onMounted(async () => {
         >
 
           <p class="text-gray-500">
-            Товаров: {{ order.items.length }}
+            {{ $t('account.orders.items', { count: order.items.length }) }}
           </p>
 
           <p class="font-bold text-lg">

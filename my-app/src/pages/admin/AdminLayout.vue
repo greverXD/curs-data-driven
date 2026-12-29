@@ -3,6 +3,9 @@ import { ref, watch } from 'vue'
 
 import AdminSidebar from '../../widgets/admin/AdminSidebar.vue'
 import AdminTopbar from '../../widgets/admin/AdminTopbar.vue'
+import { useAuthStore } from '../../store/auth'
+
+const auth = useAuthStore()
 
 const isSidebarOpen = ref(false)
 
@@ -53,6 +56,22 @@ watch(isSidebarOpen, (val) => {
           overflow-y-auto
         "
       >
+        <p
+          v-if="auth.user?.readOnly"
+          class="
+            mb-4
+            rounded-xl
+            border
+            border-amber-200
+            bg-amber-50
+            px-4 py-3
+            text-sm
+            text-amber-900
+          "
+        >
+          {{ $t('admin.demo.banner') }}
+        </p>
+
         <router-view />
       </main>
 

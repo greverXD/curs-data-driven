@@ -62,7 +62,7 @@ onMounted(loadOrders)
     >
 
       <h1 class="text-3xl font-bold">
-        Заказы
+        {{ $t('admin.orders.title') }}
       </h1>
 
       <select
@@ -77,19 +77,19 @@ onMounted(loadOrders)
       >
 
         <option value="">
-          Все
+          {{ $t('admin.orders.all') }}
         </option>
 
         <option value="PENDING">
-          PENDING
+          {{ $t('orderStatus.PENDING') }}
         </option>
 
         <option value="PAID">
-          PAID
+          {{ $t('orderStatus.PAID') }}
         </option>
 
         <option value="DELIVERED">
-          DELIVERED
+          {{ $t('orderStatus.DELIVERED') }}
         </option>
 
       </select>
@@ -116,8 +116,7 @@ onMounted(loadOrders)
           </p>
 
           <p>
-            ID:
-            {{ order.id.slice(0, 8) }}
+            {{ $t('admin.orders.id', { id: order.id.slice(0, 8) }) }}
           </p>
 
           <p>
@@ -125,7 +124,7 @@ onMounted(loadOrders)
           </p>
 
           <p>
-            {{ order.status }}
+            {{ $t('orderStatus.' + order.status) }}
           </p>
 
           <p class="text-gray-500 text-sm">
@@ -159,23 +158,23 @@ onMounted(loadOrders)
           <tr>
 
             <th class="text-left p-4">
-              ID
+              {{ $t('admin.orders.table.id') }}
             </th>
 
             <th class="text-left p-4">
-              User
+              {{ $t('admin.orders.table.user') }}
             </th>
 
             <th class="text-left p-4">
-              Total
+              {{ $t('admin.orders.table.total') }}
             </th>
 
             <th class="text-left p-4">
-              Status
+              {{ $t('admin.orders.table.status') }}
             </th>
 
             <th class="text-left p-4">
-              Date
+              {{ $t('admin.orders.table.date') }}
             </th>
 
           </tr>
@@ -203,7 +202,7 @@ onMounted(loadOrders)
             </td>
 
             <td class="p-4">
-              {{ order.status }}
+              {{ $t('orderStatus.' + order.status) }}
             </td>
 
             <td class="p-4">
@@ -234,33 +233,33 @@ onMounted(loadOrders)
     >
 
       <h2 class="text-2xl font-bold mb-4">
-        Детали заказа
+        {{ $t('admin.orders.details') }}
       </h2>
 
       <div class="space-y-2 break-all">
 
         <p>
-          <b>Имя:</b>
+          <b>{{ $t('admin.orders.name') }}</b>
           {{ order.customerName }}
         </p>
 
         <p>
-          <b>Телефон:</b>
+          <b>{{ $t('admin.orders.phone') }}</b>
           {{ order.phone }}
         </p>
 
         <p>
-          <b>Адрес:</b>
+          <b>{{ $t('admin.orders.address') }}</b>
           {{ order.address }}
         </p>
 
         <p>
-          <b>Оплата:</b>
-          {{ order.paymentMethod }}
+          <b>{{ $t('admin.orders.payment') }}</b>
+          {{ $t('paymentMethod.' + order.paymentMethod) }}
         </p>
 
         <p>
-          <b>Комментарий:</b>
+          <b>{{ $t('admin.orders.comment') }}</b>
           {{ order.comment || '—' }}
         </p>
 
@@ -269,7 +268,7 @@ onMounted(loadOrders)
       <div class="mt-6">
 
         <h3 class="font-bold mb-3">
-          Товары
+          {{ $t('admin.orders.items') }}
         </h3>
 
         <div class="space-y-3">
@@ -289,13 +288,11 @@ onMounted(loadOrders)
             </p>
 
             <p class="text-sm text-gray-500">
-              Размер:
-              {{ item.variant?.size }}
+              {{ $t('admin.orders.size', { size: item.variant?.size }) }}
             </p>
 
             <p class="text-sm text-gray-500">
-              Количество:
-              {{ item.quantity }}
+              {{ $t('admin.orders.quantity', { count: item.quantity }) }}
             </p>
 
           </div>
@@ -325,7 +322,7 @@ onMounted(loadOrders)
           rounded-xl
         "
       >
-        ← Prev
+        {{ $t('admin.orders.prev') }}
       </button>
 
       <span class="font-semibold">
@@ -340,7 +337,7 @@ onMounted(loadOrders)
           rounded-xl
         "
       >
-        Next →
+        {{ $t('admin.orders.next') }}
       </button>
 
     </div>

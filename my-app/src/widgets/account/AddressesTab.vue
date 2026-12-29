@@ -30,11 +30,11 @@ onMounted(async () => {
       <div>
 
         <h2 class="text-2xl font-bold">
-          Адреса
+          {{ $t('account.addresses.title') }}
         </h2>
 
         <p class="text-gray-500 mt-1">
-          Сохраненные адреса доставки
+          {{ $t('account.addresses.subtitle') }}
         </p>
 
       </div>
@@ -50,7 +50,7 @@ onMounted(async () => {
           transition
         "
       >
-        Добавить
+        {{ $t('account.addresses.add') }}
       </button>
 
     </div>
@@ -59,7 +59,7 @@ onMounted(async () => {
       v-if="loading"
       class="text-gray-400"
     >
-      Загрузка...
+      {{ $t('account.loading') }}
     </div>
 
     <div
@@ -72,7 +72,7 @@ onMounted(async () => {
         text-gray-400
       "
     >
-      Адресов пока нет
+      {{ $t('account.addresses.empty') }}
     </div>
 
     <div
@@ -112,7 +112,7 @@ onMounted(async () => {
             text-sm
           "
         >
-          Удалить
+          {{ $t('account.addresses.remove') }}
         </button>
 
       </div>

@@ -3,6 +3,10 @@ import { ref } from 'vue'
 import { login } from './api'
 import { useAuthStore } from '../../store/auth'
 import { useRouter } from 'vue-router'
+import { translateServerError } from './errors'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const store = useAuthStore()
 const router = useRouter()
@@ -13,9 +17,10 @@ const password = ref('')
 const loading = ref(false)
 
 const DEMO_EMAIL = 'demo@example.com'
+const DEMO_ADMIN_EMAIL = 'admin-demo@example.com'
 const DEMO_PASSWORD = 'demo1234'
 
-const handleLogin = async () => {
+const handleLogin = async (redirectTo = '/') => {
   if (loading.value) return
 
   try {
@@ -33,21 +38,23 @@ const handleLogin = async () => {
 
     error.value = ''
 
-    router.push('/')
+    router.push(redirectTo)
 
   } catch (e: any) {
-    error.value =
-      e.response?.data?.message ||
-      'Ошибка входа'
+    error.value = translateServerError(
+      e.response?.data?.message,
+      t,
+      'auth.login.error'
+    )
   } finally {
     loading.value = false
   }
 }
 
-const loginAsDemo = () => {
-  email.value = DEMO_EMAIL
+const loginAsDemo = (demoEmail: string) => {
+  email.value = demoEmail
   password.value = DEMO_PASSWORD
-  handleLogin()
+  handleLogin(demoEmail === DEMO_ADMIN_EMAIL ? '/admin' : '/')
 }
 
 const emit = defineEmits(['switch'])
@@ -76,7 +83,7 @@ const loginWithGoogle = () => {
         text-center
       "
     >
-      Вход
+      {{ $t('auth.login.title') }}
     </h2>
 
     <div
@@ -93,44 +100,70 @@ const loginWithGoogle = () => {
       "
     >
       <p class="font-semibold text-black mb-1">
-        Демо-доступ
+        {{ $t('auth.demo.title') }}
       </p>
 
       <p>
-        Email:
+        {{ $t('auth.demo.customer') }}:
         <span class="font-mono text-black">{{ DEMO_EMAIL }}</span>
       </p>
 
       <p>
-        Пароль:
+        {{ $t('auth.demo.admin') }}:
+        <span class="font-mono text-black">{{ DEMO_ADMIN_EMAIL }}</span>
+      </p>
+
+      <p>
+        {{ $t('auth.demo.password') }}:
         <span class="font-mono text-black">{{ DEMO_PASSWORD }}</span>
       </p>
 
-      <button
-        type="button"
-        @click="loginAsDemo"
-        :disabled="loading"
-        class="
-          mt-3
-          w-full
-          border
-          bg-white
-          py-2
-          rounded-lg
-          font-medium
-          text-black
-          transition
-          hover:bg-gray-100
-          disabled:opacity-50
-        "
-      >
-        Войти как демо-пользователь
-      </button>
+      <div class="grid grid-cols-2 gap-2 mt-3">
+
+        <button
+          type="button"
+          @click="loginAsDemo(DEMO_EMAIL)"
+          :disabled="loading"
+          class="
+            border
+            bg-white
+            py-2
+            rounded-lg
+            font-medium
+            text-black
+            transition
+            hover:bg-gray-100
+            disabled:opacity-50
+          "
+        >
+          {{ $t('auth.demo.loginCustomer') }}
+        </button>
+
+        <button
+          type="button"
+          @click="loginAsDemo(DEMO_ADMIN_EMAIL)"
+          :disabled="loading"
+          class="
+            border
+            bg-white
+            py-2
+            rounded-lg
+            font-medium
+            text-black
+            transition
+            hover:bg-gray-100
+            disabled:opacity-50
+          "
+        >
+          {{ $t('auth.demo.loginAdmin') }}
+        </button>
+
+      </div>
     </div>
 
     <input
       v-model="email"
-      placeholder="Email"
+      :placeholder="$t('auth.fields.email')"
       class="
         w-full
         border
@@ -146,7 +179,7 @@ const loginWithGoogle = () => {
     <input
       v-model="password"
       type="password"
-      placeholder="Пароль"
+      :placeholder="$t('auth.fields.password')"
       class="
         w-full
         border
@@ -160,7 +193,7 @@ const loginWithGoogle = () => {
     />
 
     <button
-      @click="handleLogin"
+      @click="handleLogin()"
       :disabled="loading"
       class="
         w-full
@@ -176,11 +209,11 @@ const loginWithGoogle = () => {
       "
     >
       <span v-if="loading">
-        Вход...
+        {{ $t('auth.login.loading') }}
       </span>
 
       <span v-else>
-        Войти
+        {{ $t('auth.login.submit') }}
       </span>
     </button>
 
@@ -223,7 +256,7 @@ const loginWithGoogle = () => {
       "
     >
 
-      Нет аккаунта?
+      {{ $t('auth.login.noAccount') }}
 
       <span
         @click="emit('switch')"
@@ -233,7 +266,7 @@ const loginWithGoogle = () => {
           hover:underline
         "
       >
-        Зарегистрироваться
+        {{ $t('auth.login.register') }}
       </span>
 
     </p>

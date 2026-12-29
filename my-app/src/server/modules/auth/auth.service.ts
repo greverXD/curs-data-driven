@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken'
 import prisma from '../../config/db'
 import validator from 'validator'
 import { sendEmail } from './mail.service'
+import { isReadOnlyDemo } from './demo'
 export const register = async (email: string, password: string) => {
   
   if (!validator.isEmail(email)) {
@@ -97,8 +98,10 @@ export const login = async (email: string, password: string) => {
   if (!user.isVerified) {
   throw new Error('Подтвердите почту')
 }
+  const readOnly = isReadOnlyDemo(user.email)
+
   const token = jwt.sign(
-    { userId: user.id, role: user.role },
+    { userId: user.id, role: user.role, readOnly },
     process.env.JWT_SECRET!,
     { expiresIn: '7d' }
   )
@@ -108,7 +111,8 @@ export const login = async (email: string, password: string) => {
     user: {
       id: user.id,
       email: user.email,
-      role: user.role
+      role: user.role,
+      readOnly
     }
   }
 }

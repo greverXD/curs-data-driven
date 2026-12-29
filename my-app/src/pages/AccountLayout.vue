@@ -30,11 +30,11 @@ onMounted(async () => {
       <div class="mb-8">
 
         <h1 class="text-3xl md:text-4xl font-bold">
-          Личный кабинет
+          {{ $t('account.title') }}
         </h1>
 
         <p class="text-gray-500 mt-2">
-          Управление аккаунтом и заказами
+          {{ $t('account.subtitle') }}
         </p>
 
       </div>
@@ -89,42 +89,42 @@ onMounted(async () => {
               to="/account"
               class="link"
             >
-              Профиль
+              {{ $t('account.tabs.profile') }}
             </router-link>
 
             <router-link
               to="/account/orders"
               class="link"
             >
-              Мои заказы
+              {{ $t('account.tabs.orders') }}
             </router-link>
 
             <router-link
               to="/account/favorites"
               class="link"
             >
-              Избранное
+              {{ $t('account.tabs.favorites') }}
             </router-link>
 
             <router-link
               to="/account/addresses"
               class="link"
             >
-              Адреса
+              {{ $t('account.tabs.addresses') }}
             </router-link>
 
             <router-link
               to="/account/payment"
               class="link"
             >
-              Оплата
+              {{ $t('account.tabs.payment') }}
             </router-link>
 
             <router-link
               to="/account/settings"
               class="link"
             >
-              Настройки
+              {{ $t('account.tabs.settings') }}
             </router-link>
 
           </nav>

@@ -29,7 +29,3 @@ app.use(i18n)
 app.use(router)
 
 app.mount('#app')
-
-
-// await detectLocale()
-// // import { detectLocale } from './shared/services/locale'

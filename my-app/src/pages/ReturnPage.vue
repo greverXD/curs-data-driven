@@ -30,7 +30,7 @@ import Header from '../widgets/Header.vue'
           mb-8
         "
       >
-        Возврат и обмен
+        {{ $t('returns.title') }}
       </h1>
 
       <div
@@ -61,7 +61,7 @@ import Header from '../widgets/Header.vue'
               font-semibold
             "
           >
-            30 дней на возврат
+            {{ $t('returns.days') }}
           </h2>
 
           <p
@@ -71,7 +71,7 @@ import Header from '../widgets/Header.vue'
               mt-1
             "
           >
-            Вы можете вернуть товар в течение 30 дней
+            {{ $t('returns.daysText') }}
           </p>
 
         </div>
@@ -95,7 +95,7 @@ import Header from '../widgets/Header.vue'
             mb-6
           "
         >
-          Условия возврата
+          {{ $t('returns.conditions') }}
         </h2>
 
         <div class="space-y-6">
@@ -109,11 +109,11 @@ import Header from '../widgets/Header.vue'
             <div>
 
               <p class="font-semibold">
-                Товар не был в использовании
+                {{ $t('returns.unused') }}
               </p>
 
               <p class="text-sm text-gray-500 mt-1">
-                Сохранены все ярлыки и заводская упаковка
+                {{ $t('returns.unusedText') }}
               </p>
 
             </div>
@@ -129,11 +129,11 @@ import Header from '../widgets/Header.vue'
             <div>
 
               <p class="font-semibold">
-                Товарный вид сохранен
+                {{ $t('returns.condition') }}
               </p>
 
               <p class="text-sm text-gray-500 mt-1">
-                Отсутствуют следы носки и повреждения
+                {{ $t('returns.conditionText') }}
               </p>
 
             </div>
@@ -149,11 +149,11 @@ import Header from '../widgets/Header.vue'
             <div>
 
               <p class="font-semibold">
-                Наличие чека
+                {{ $t('returns.receipt') }}
               </p>
 
               <p class="text-sm text-gray-500 mt-1">
-                Подойдет чек или номер заказа
+                {{ $t('returns.receiptText') }}
               </p>
 
             </div>

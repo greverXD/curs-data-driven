@@ -14,11 +14,11 @@ const email = ref(auth.user?.email || '')
     <div class="mb-6">
 
       <h2 class="text-2xl font-bold">
-        Личные данные
+        {{ $t('account.profile.title') }}
       </h2>
 
       <p class="text-gray-500 mt-1">
-        Информация вашего аккаунта
+        {{ $t('account.profile.subtitle') }}
       </p>
 
     </div>
@@ -28,7 +28,7 @@ const email = ref(auth.user?.email || '')
       <div>
 
         <label class="block mb-2 text-sm text-gray-500">
-          Email
+          {{ $t('account.profile.email') }}
         </label>
 
         <input
@@ -60,7 +60,7 @@ const email = ref(auth.user?.email || '')
           active:scale-95
         "
       >
-        Сохранить изменения
+        {{ $t('account.profile.save') }}
       </button>
 
     </div>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import LocaleSwitcher from '../../features/locale/LocaleSwitcher.vue'
 
 defineEmits(['openSidebar'])
 
@@ -41,7 +42,7 @@ const resetFilters = () => {
       </button>
 
       <h2 class="text-2xl font-bold">
-        Dashboard
+        {{ $t('admin.title') }}
       </h2>
 
     </div>
@@ -64,9 +65,9 @@ const resetFilters = () => {
           bg-white
         "
       >
-        <option value="7d">7 дней</option>
-        <option value="30d">30 дней</option>
-        <option value="90d">90 дней</option>
+        <option value="7d">{{ $t('admin.period.7d') }}</option>
+        <option value="30d">{{ $t('admin.period.30d') }}</option>
+        <option value="90d">{{ $t('admin.period.90d') }}</option>
       </select>
 
       <select
@@ -78,14 +79,16 @@ const resetFilters = () => {
           bg-white
         "
       >
-        <option value="all">Все регионы</option>
-        <option value="minsk">Минск</option>
-        <option value="brest">Брест</option>
-        <option value="vitebsk">Витебск</option>
-        <option value="gomel">Гомель</option>
-        <option value="grodno">Гродно</option>
-        <option value="mogilev">Могилёв</option>
+        <option value="all">{{ $t('admin.region.all') }}</option>
+        <option value="minsk">{{ $t('admin.region.minsk') }}</option>
+        <option value="brest">{{ $t('admin.region.brest') }}</option>
+        <option value="vitebsk">{{ $t('admin.region.vitebsk') }}</option>
+        <option value="gomel">{{ $t('admin.region.gomel') }}</option>
+        <option value="grodno">{{ $t('admin.region.grodno') }}</option>
+        <option value="mogilev">{{ $t('admin.region.mogilev') }}</option>
       </select>
+
+      <LocaleSwitcher />
 
       <button
         @click="resetFilters"
@@ -98,7 +101,7 @@ const resetFilters = () => {
           hover:bg-gray-800
         "
       >
-        Сбросить
+        {{ $t('admin.reset') }}
       </button>
 
     </div>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { ALL_CATEGORIES, CATEGORIES, categoryLabel } from '../lib/categories'
+
 const props = defineProps<{
   category: string
   sort: 'asc' | 'desc' | null
@@ -12,15 +14,8 @@ const onSortChange = (e: Event) => {
 }
 
 const categories = [
-  'Все',
-  'Кроссовки',
-  'Футболки',
-  'Куртки',
-  'Штаны',
-  'Худи',
-  'Аксессуары',
-  'Шорты',
-  'Рубашки'
+  ALL_CATEGORIES,
+  ...CATEGORIES.map((category) => category.value)
 ]
 </script>
 
@@ -39,7 +34,7 @@ const categories = [
   >
 
     <h2 class="font-bold text-xl mb-4">
-      Фильтр
+      {{ $t('catalog.filter') }}
     </h2>
 
     <div class="flex flex-wrap lg:flex-col gap-2 mb-6">
@@ -61,7 +56,7 @@ const categories = [
             : 'hover:bg-gray-100 border-gray-200'
         "
       >
-        {{ cat }}
+        {{ categoryLabel(cat, $t) }}
       </button>
 
     </div>
@@ -69,7 +64,7 @@ const categories = [
     <div>
 
       <h3 class="mb-2 font-medium">
-        Цена
+        {{ $t('catalog.price') }}
       </h3>
 
       <select
@@ -78,15 +73,15 @@ const categories = [
         :value="sort || ''"
       >
         <option value="">
-          Без сортировки
+          {{ $t('catalog.noSort') }}
         </option>
 
         <option value="asc">
-          По возрастанию
+          {{ $t('catalog.priceAsc') }}
         </option>
 
         <option value="desc">
-          По убыванию
+          {{ $t('catalog.priceDesc') }}
         </option>
       </select>
 

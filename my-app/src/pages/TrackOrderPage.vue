@@ -3,17 +3,27 @@ import { ref } from 'vue'
 
 import Footer from '../widgets/Footer.vue'
 import Header from '../widgets/Header.vue'
+import { useI18n } from 'vue-i18n'
 
 const orderId = ref('')
 
 const orderFound = ref(false)
 
 const orderData = ref({
-  status: 'В пути',
-  date: '12 мая 2026',
-  delivery: '15 мая 2026',
-  city: 'Москва'
+  status: 'inTransit',
+  date: new Date(2026, 4, 12),
+  delivery: new Date(2026, 4, 15),
+  city: 'moscow'
 })
+
+const { locale } = useI18n()
+
+const formatDate = (date) =>
+  date.toLocaleDateString(locale.value, {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  })
 
 const trackOrder = () => {
   if (!orderId.value) return
@@ -51,7 +61,7 @@ const trackOrder = () => {
           mb-8
         "
       >
-        Отследить заказ
+        {{ $t('track.title') }}
       </h1>
 
       <div
@@ -76,18 +86,18 @@ const trackOrder = () => {
             gap-2
           "
         >
-          🔍 Введите номер заказа
+          {{ $t('track.enterNumber') }}
         </h2>
 
         <div class="mb-4">
 
           <label class="block mb-2 font-medium">
-            Номер заказа
+            {{ $t('track.numberLabel') }}
           </label>
 
           <input
             v-model="orderId"
-            placeholder="Например: ORDER-123456"
+            :placeholder="$t('track.placeholder')"
             class="
               w-full
               border
@@ -102,8 +112,7 @@ const trackOrder = () => {
           />
 
           <p class="text-sm text-gray-500 mt-2">
-            Номер заказа можно найти
-            в письме-подтверждении
+            {{ $t('track.numberHint') }}
           </p>
 
         </div>
@@ -124,7 +133,7 @@ const trackOrder = () => {
             active:scale-[0.99]
           "
         >
-          Отследить заказ
+          {{ $t('track.button') }}
         </button>
 
       </div>
@@ -158,7 +167,7 @@ const trackOrder = () => {
             <div>
 
               <p class="text-sm text-gray-500">
-                Заказ
+                {{ $t('track.order') }}
               </p>
 
               <h2 class="text-2xl font-bold">
@@ -178,7 +187,7 @@ const trackOrder = () => {
                 w-fit
               "
             >
-              {{ orderData.status }}
+              {{ $t('track.status.' + orderData.status) }}
             </div>
 
           </div>
@@ -205,11 +214,11 @@ const trackOrder = () => {
 
               <div>
                 <p class="font-semibold">
-                  Заказ оформлен
+                  {{ $t('track.placed') }}
                 </p>
 
                 <p class="text-sm text-gray-500">
-                  {{ orderData.date }}
+                  {{ formatDate(orderData.date) }}
                 </p>
               </div>
 
@@ -235,12 +244,11 @@ const trackOrder = () => {
 
               <div>
                 <p class="font-semibold">
-                  Заказ в пути
+                  {{ $t('track.inTransit') }}
                 </p>
 
                 <p class="text-sm text-gray-500">
-                  Текущее местоположение:
-                  {{ orderData.city }}
+                  {{ $t('track.currentLocation', { city: $t('track.city.' + orderData.city) }) }}
                 </p>
               </div>
 
@@ -266,11 +274,11 @@ const trackOrder = () => {
 
               <div>
                 <p class="font-semibold">
-                  Ожидаемая доставка
+                  {{ $t('track.expected') }}
                 </p>
 
                 <p class="text-sm text-gray-500">
-                  {{ orderData.delivery }}
+                  {{ formatDate(orderData.delivery) }}
                 </p>
               </div>
 
@@ -308,12 +316,11 @@ const trackOrder = () => {
           </div>
 
           <h3 class="font-semibold">
-            Статус заказа
+            {{ $t('track.statusTitle') }}
           </h3>
 
           <p class="text-sm text-gray-500 mt-2">
-            Отслеживайте статус
-            в реальном времени
+            {{ $t('track.statusText') }}
           </p>
 
         </div>
@@ -334,12 +341,11 @@ const trackOrder = () => {
           </div>
 
           <h3 class="font-semibold">
-            Доставка
+            {{ $t('track.deliveryTitle') }}
           </h3>
 
           <p class="text-sm text-gray-500 mt-2">
-            Информация о текущем
-            местоположении
+            {{ $t('track.deliveryText') }}
           </p>
 
         </div>
@@ -360,11 +366,11 @@ const trackOrder = () => {
           </div>
 
           <h3 class="font-semibold">
-            Уведомления
+            {{ $t('track.notificationsTitle') }}
           </h3>
 
           <p class="text-sm text-gray-500 mt-2">
-            SMS и email о статусе доставки
+            {{ $t('track.notificationsText') }}
           </p>
 
         </div>

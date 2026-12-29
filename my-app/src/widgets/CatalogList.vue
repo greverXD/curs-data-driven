@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import ProductCard from '../entities/product/ProductCard.vue'
+import { ALL_CATEGORIES } from '../lib/categories'
 
 const props = defineProps<{
   category: string
@@ -24,7 +25,7 @@ const finalProducts = computed(() => {
     image: p.variants?.[0]?.image || ''
   }))
 
-  if (props.category && props.category !== 'Все') {
+  if (props.category && props.category !== ALL_CATEGORIES) {
     result = result.filter(
       p => p.category === props.category
     )

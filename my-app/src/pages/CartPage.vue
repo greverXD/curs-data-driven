@@ -34,7 +34,7 @@ const goToCatalog = () => {
       </div>
 
       <h1 class="text-2xl md:text-4xl font-bold mb-4">
-        Ваша корзина пуста
+        {{ $t('cart.emptyTitle') }}
       </h1>
 
       <p
@@ -45,7 +45,7 @@ const goToCatalog = () => {
           leading-7
         "
       >
-        Добавьте товары, чтобы начать покупки
+        {{ $t('cart.emptyText') }}
       </p>
 
       <button
@@ -65,7 +65,7 @@ const goToCatalog = () => {
           active:scale-95
         "
       >
-        Перейти в каталог
+        {{ $t('cart.toCatalog') }}
       </button>
 
     </div>

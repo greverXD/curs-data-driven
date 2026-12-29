@@ -2,20 +2,24 @@
 import { onMounted, ref } from 'vue'
 import { getDiscountPrice } from '../../lib/pricing'
 import api from '../../api/axios'
+import { CATEGORIES, categoryLabel } from '../../lib/categories'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const products = ref<any[]>([])
 
 const loading = ref(true)
-const categories = [
-  'Sneakers',
-  'Hoodies',
-  'T-Shirts',
-  'Jeans',
-  'Jackets',
-  'Accessories',
-  'Bags',
-  'Sportswear'
-]
+const categories = CATEGORIES.map((category) => category.value)
+
+const actionError = ref('')
+
+const showActionError = (e: any) => {
+  actionError.value =
+    e?.response?.data?.code === 'DEMO_READ_ONLY'
+      ? t('admin.demo.readOnlyError')
+      : t('admin.products.error')
+}
 const form = ref({
   title: '',
   description: '',
@@ -55,7 +59,14 @@ const createProduct = async () => {
     form.value.discountPercent = 0
   }
 
-  await api.post('/products', form.value)
+  actionError.value = ''
+
+  try {
+    await api.post('/products', form.value)
+  } catch (e) {
+    showActionError(e)
+    return
+  }
 
   await loadProducts()
 
@@ -79,7 +90,14 @@ const createProduct = async () => {
 }
 
 const deleteProduct = async (id: string) => {
-  await api.delete(`/products/${id}`)
+  actionError.value = ''
+
+  try {
+    await api.delete(`/products/${id}`)
+  } catch (e) {
+    showActionError(e)
+    return
+  }
 
   await loadProducts()
 }
@@ -110,26 +128,32 @@ const uploadImage = async (
     target.files[0]
   )
 
-  const res = await api.post(
-    '/upload',
-    formData,
-    {
-      headers: {
-        'Content-Type':
-          'multipart/form-data'
-      }
-    }
-  )
+  actionError.value = ''
 
-  form.value.variants[index].image =
-    res.data.url
+  try {
+    const res = await api.post(
+      '/upload',
+      formData,
+      {
+        headers: {
+          'Content-Type':
+            'multipart/form-data'
+        }
+      }
+    )
+
+    form.value.variants[index].image =
+      res.data.url
+  } catch (e) {
+    showActionError(e)
+  }
 }
 </script>
 
 <template>
 
   <div v-if="loading">
-    Загрузка...
+    {{ $t('admin.products.loading') }}
   </div>
 
   <div
@@ -147,8 +171,15 @@ const uploadImage = async (
     >
 
       <h2 class="text-3xl font-bold mb-6">
-        Create Product
+        {{ $t('admin.products.create') }}
       </h2>
+
+      <p
+        v-if="actionError"
+        class="mb-4 rounded-xl bg-red-50 text-red-600 px-4 py-3 text-sm"
+      >
+        {{ actionError }}
+      </p>
 
       <div
         class="
@@ -161,7 +192,7 @@ const uploadImage = async (
 
         <input
           v-model="form.title"
-          placeholder="Название"
+          :placeholder="$t('admin.products.title')"
           class="border p-3 rounded-xl"
         />
 
@@ -170,7 +201,7 @@ const uploadImage = async (
   class="border p-3 rounded-xl"
 >
   <option disabled value="">
-    Select category
+    {{ $t('admin.products.selectCategory') }}
   </option>
 
   <option
@@ -178,13 +209,13 @@ const uploadImage = async (
     :key="category"
     :value="category"
   >
-    {{ category }}
+    {{ categoryLabel(category, $t) }}
   </option>
 </select>
 
         <textarea
           v-model="form.description"
-          placeholder="Описание"
+          :placeholder="$t('admin.products.description')"
           class="
             border
             p-3
@@ -198,7 +229,7 @@ const uploadImage = async (
   type="number"
   min="0"
   max="100"
-  placeholder="Скидка %"
+  :placeholder="$t('admin.products.discount')"
   class="border p-3 rounded-xl"
 />
 
@@ -218,7 +249,7 @@ const uploadImage = async (
         >
 
           <h3 class="font-bold mb-4">
-            Variant {{ index + 1 }}
+            {{ $t('admin.products.variant', { n: index + 1 }) }}
           </h3>
 
           <div
@@ -232,27 +263,27 @@ const uploadImage = async (
 
             <input
               v-model="variant.size"
-              placeholder="Размер"
+              :placeholder="$t('admin.products.size')"
               class="border p-3 rounded-xl"
             />
 
             <input
               v-model="variant.color"
-              placeholder="Цвет"
+              :placeholder="$t('admin.products.color')"
               class="border p-3 rounded-xl"
             />
 
             <input
               v-model="variant.price"
               type="number"
-              placeholder="Цена"
+              :placeholder="$t('admin.products.price')"
               class="border p-3 rounded-xl"
             />
 
             <input
               v-model="variant.stock"
               type="number"
-              placeholder="Stock"
+              :placeholder="$t('admin.products.stock')"
               class="border p-3 rounded-xl"
             />
 
@@ -290,7 +321,7 @@ const uploadImage = async (
             rounded-xl
           "
         >
-          + Variant
+          {{ $t('admin.products.addVariant') }}
         </button>
 
       </div>
@@ -306,7 +337,7 @@ const uploadImage = async (
           w-full md:w-auto
         "
       >
-        Create
+        {{ $t('admin.products.createButton') }}
       </button>
 
     </div>
@@ -321,7 +352,7 @@ const uploadImage = async (
     >
 
       <h2 class="text-3xl font-bold mb-6">
-        Products
+        {{ $t('admin.products.list') }}
       </h2>
 
       <div
@@ -347,12 +378,11 @@ const uploadImage = async (
             </h3>
 
             <p class="text-gray-500">
-              {{ product.category }}
+              {{ categoryLabel(product.category, $t) }}
             </p>
 
             <p class="mt-2">
-              Discount:
-              {{ product.discountPercent }}%
+              {{ $t('admin.products.discountValue', { percent: product.discountPercent }) }}
             </p>
 
           </div>
@@ -365,7 +395,7 @@ const uploadImage = async (
               md:text-right
             "
           >
-            Delete
+            {{ $t('admin.products.delete') }}
           </button>
 
         </div>
@@ -404,8 +434,7 @@ const uploadImage = async (
             </div>
 
             <div>
-              Stock:
-              {{ variant.stock }}
+              {{ $t('admin.products.stockValue', { count: variant.stock }) }}
             </div>
 
           </div>

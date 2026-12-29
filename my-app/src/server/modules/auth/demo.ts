@@ -1,32 +1,42 @@
 import bcrypt from 'bcrypt'
 import prisma from '../../config/db'
 
-
 export const DEMO_EMAIL = 'demo@example.com'
+export const DEMO_ADMIN_EMAIL = 'admin-demo@example.com'
 export const DEMO_PASSWORD = 'demo1234'
+
+const DEMO_ACCOUNTS = [
+  { email: DEMO_EMAIL, role: 'USER' },
+  { email: DEMO_ADMIN_EMAIL, role: 'ADMIN' }
+] as const
+
+export const isReadOnlyDemo = (email: string) =>
+  email === DEMO_ADMIN_EMAIL
 
 export const ensureDemoUser = async () => {
   try {
     const password = await bcrypt.hash(DEMO_PASSWORD, 10)
 
-    await prisma.user.upsert({
-      where: { email: DEMO_EMAIL },
-      update: {
-        password,
-        isVerified: true,
-        verifyCode: null
-      },
-      create: {
-        email: DEMO_EMAIL,
-        password,
-        role: 'USER',
-        isVerified: true
-      }
-    })
+    for (const account of DEMO_ACCOUNTS) {
+      await prisma.user.upsert({
+        where: { email: account.email },
+        update: {
+          password,
+          role: account.role,
+          isVerified: true,
+          verifyCode: null
+        },
+        create: {
+          email: account.email,
+          password,
+          role: account.role,
+          isVerified: true
+        }
+      })
+    }
 
-    console.log('Demo user ready:', DEMO_EMAIL)
+    console.log('Demo users ready:', DEMO_EMAIL, DEMO_ADMIN_EMAIL)
   } catch (error) {
-    // Демо-аккаунт не должен мешать запуску сервера
     console.error('Demo user error:', error)
   }
 }

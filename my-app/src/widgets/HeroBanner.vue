@@ -11,14 +11,14 @@
 
     <div class="relative text-center px-4">
       <h2 class="text-3xl md:text-5xl font-bold mb-4">
-        Новая коллекция
+        {{ $t('home.heroTitle') }}
       </h2>
 
       <router-link
         to="/catalog"
         class="inline-block px-6 py-3 bg-white text-black rounded transition hover:scale-105 hover:bg-gray-200"
       >
-        В каталог
+        {{ $t('home.heroButton') }}
       </router-link>
     </div>
   </section>

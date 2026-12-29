@@ -5,11 +5,15 @@ import streamifier from 'streamifier'
 import cloudinary from '../../config/cloudinary'
 
 import { upload } from '../../middlewares/upload.middleware'
+import { authMiddleware } from '../../middlewares/auth.middleware'
+import { roleMiddleware } from '../../middlewares/role.middleware'
 
 const router = Router()
 
 router.post(
   '/',
+  authMiddleware,
+  roleMiddleware(['ADMIN']),
   upload.single('image'),
 
   async (req, res) => {

@@ -15,7 +15,7 @@ defineProps<{
       v-if="products.length === 0"
       class="text-gray-400"
     >
-      Данных пока нет
+      {{ $t('admin.noData') }}
     </div>
 
     <div
@@ -42,7 +42,7 @@ defineProps<{
           shrink-0
         "
       >
-        {{ item.sold }} продаж
+        {{ $t('admin.sold', { count: item.sold }) }}
       </p>
 
     </div>

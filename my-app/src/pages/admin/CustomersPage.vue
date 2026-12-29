@@ -36,7 +36,7 @@ onMounted(async () => {
       >
 
         <h2 class="text-2xl font-bold mb-4">
-          Последние регистрации
+          {{ $t('admin.customers.recent') }}
         </h2>
 
         <div
@@ -54,7 +54,7 @@ onMounted(async () => {
           </p>
 
           <p class="text-sm text-gray-500">
-            IP: {{ user.ipAddress }}
+            {{ $t('admin.customers.ip', { ip: user.ipAddress }) }}
           </p>
 
           <p class="text-sm text-gray-500">
@@ -78,7 +78,7 @@ onMounted(async () => {
       >
 
         <h2 class="text-2xl font-bold mb-4">
-          Самые активные
+          {{ $t('admin.customers.mostActive') }}
         </h2>
 
         <div
@@ -96,18 +96,15 @@ onMounted(async () => {
           </p>
 
           <p>
-            Activity:
-            {{ user.activity }}
+            {{ $t('admin.customers.activity', { count: user.activity }) }}
           </p>
 
           <p>
-            Orders:
-            {{ user.orders }}
+            {{ $t('admin.customers.orders', { count: user.orders }) }}
           </p>
 
           <p>
-            Total spent:
-            ₽ {{ user.totalSpent }}
+            {{ $t('admin.customers.totalSpent', { sum: user.totalSpent }) }}
           </p>
 
         </div>
@@ -124,17 +121,15 @@ onMounted(async () => {
       >
 
         <h2 class="text-2xl font-bold mb-4">
-          Browser Analytics
+          {{ $t('admin.customers.browsers') }}
         </h2>
 
         <p class="mb-2">
-          Chrome users:
-          {{ data.customers.analytics.chromeUsers }}
+          {{ $t('admin.customers.chrome', { count: data.customers.analytics.chromeUsers }) }}
         </p>
 
         <p>
-          Mobile users:
-          {{ data.customers.analytics.mobileUsers }}
+          {{ $t('admin.customers.mobile', { count: data.customers.analytics.mobileUsers }) }}
         </p>
 
       </div>

@@ -12,6 +12,13 @@ export const roleMiddleware = (roles: string[]) => {
       return res.status(403).json({ message: 'Forbidden' })
     }
 
+    if (user.readOnly && req.method !== 'GET') {
+      return res.status(403).json({
+        code: 'DEMO_READ_ONLY',
+        message: 'Demo mode: changes are disabled'
+      })
+    }
+
     next()
   }
 }

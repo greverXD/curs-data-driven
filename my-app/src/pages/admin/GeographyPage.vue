@@ -37,7 +37,7 @@ onMounted(async () => {
       >
 
         <h2 class="text-2xl font-bold mb-4">
-          Browsers
+          {{ $t('admin.geo.browsers') }}
         </h2>
 
         <div
@@ -73,7 +73,7 @@ onMounted(async () => {
       >
 
         <h2 class="text-2xl font-bold mb-4">
-          Devices
+          {{ $t('admin.geo.devices') }}
         </h2>
 
         <div
@@ -108,7 +108,7 @@ onMounted(async () => {
       >
 
         <h2 class="text-2xl font-bold mb-4">
-          Operating Systems
+          {{ $t('admin.geo.os') }}
         </h2>
 
         <div

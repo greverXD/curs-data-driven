@@ -5,11 +5,11 @@
     <div class="mb-6">
 
       <h2 class="text-2xl font-bold">
-        Настройки
+        {{ $t('account.settings.title') }}
       </h2>
 
       <p class="text-gray-500 mt-1">
-        Персонализация аккаунта
+        {{ $t('account.settings.subtitle') }}
       </p>
 
     </div>
@@ -31,11 +31,11 @@
         <div>
 
           <p class="font-semibold">
-            Email уведомления
+            {{ $t('account.settings.emailNotifications') }}
           </p>
 
           <p class="text-gray-400 text-sm mt-1">
-            Получать новости и обновления
+            {{ $t('account.settings.emailNotificationsText') }}
           </p>
 
         </div>

@@ -12,7 +12,7 @@ defineProps<{
       v-if="orders.length === 0"
       class="text-gray-400"
     >
-      Заказов пока нет
+      {{ $t('admin.noOrders') }}
     </div>
 
     <div

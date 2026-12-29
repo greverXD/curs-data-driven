@@ -5,11 +5,11 @@
     <div class="mb-6">
 
       <h2 class="text-2xl font-bold">
-        Способы оплаты
+        {{ $t('account.payment.title') }}
       </h2>
 
       <p class="text-gray-500 mt-1">
-        Управление банковскими картами
+        {{ $t('account.payment.subtitle') }}
       </p>
 
     </div>
@@ -28,11 +28,11 @@
       </div>
 
       <h3 class="text-xl font-semibold mb-3">
-        Карт пока нет
+        {{ $t('account.payment.empty') }}
       </h3>
 
       <p class="text-gray-400 mb-6">
-        Добавьте карту для быстрой оплаты
+        {{ $t('account.payment.emptyText') }}
       </p>
 
       <button
@@ -48,7 +48,7 @@
           active:scale-95
         "
       >
-        Добавить карту
+        {{ $t('account.payment.add') }}
       </button>
 
     </div>

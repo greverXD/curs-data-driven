@@ -19,38 +19,38 @@
       </h3>
 
       <p class="text-gray-400">
-        Стиль начинается здесь
+        {{ $t('footer.tagline') }}
       </p>
     </div>
 
     <div>
       <h4 class="mb-3 font-semibold">
-        Информация
+        {{ $t('footer.info') }}
       </h4>
 
       <ul class="text-gray-400 space-y-2">
 
         <li>
           <router-link to="/about">
-            Часто задаваемые вопросы
+            {{ $t('footer.faq') }}
           </router-link>
         </li>
 
         <li>
           <router-link to="/delivery">
-            Доставка
+            {{ $t('footer.delivery') }}
           </router-link>
         </li>
 
         <li>
           <router-link to="/return">
-            Возврат
+            {{ $t('footer.returns') }}
           </router-link>
         </li>
 
         <li>
           <router-link to="/contact">
-            Контакты
+            {{ $t('footer.contacts') }}
           </router-link>
         </li>
 
@@ -59,26 +59,26 @@
 
     <div>
       <h4 class="mb-3 font-semibold">
-        Помощь
+        {{ $t('footer.help') }}
       </h4>
 
       <ul class="text-gray-400 space-y-2">
 
         <li>
           <router-link to="/about">
-            FAQ
+            {{ $t('footer.faqShort') }}
           </router-link>
         </li>
 
         <li>
           <router-link to="/payment">
-            Оплата
+            {{ $t('footer.payment') }}
           </router-link>
         </li>
 
         <li>
           <router-link to="/track">
-            Отследить заказ
+            {{ $t('footer.track') }}
           </router-link>
         </li>
 
@@ -87,7 +87,7 @@
 
     <div>
       <h4 class="mb-3 font-semibold">
-        Соц сети
+        {{ $t('footer.social') }}
       </h4>
 
       <ul class="text-gray-400 space-y-2">

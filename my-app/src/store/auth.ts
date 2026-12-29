@@ -6,6 +6,7 @@ export const useAuthStore = defineStore('auth', {
       id: string
       email: string
       role: string
+      readOnly?: boolean
     },
     token: ''
   }),

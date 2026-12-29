@@ -29,7 +29,7 @@ onMounted(async () => {
     v-if="loading"
     class="text-center py-20 text-gray-500"
   >
-    Загрузка dashboard...
+    {{ $t('admin.dashboard.loading') }}
   </div>
 
   <div
@@ -54,7 +54,7 @@ onMounted(async () => {
 
       <div class="bg-white p-5 rounded-2xl border">
         <p class="text-gray-500 text-sm">
-          PAGE VIEW
+          {{ $t('admin.events.pageView') }}
         </p>
 
         <h2 class="text-2xl md:text-3xl font-bold mt-2">
@@ -64,7 +64,7 @@ onMounted(async () => {
 
       <div class="bg-white p-5 rounded-2xl border">
         <p class="text-gray-500 text-sm">
-          PRODUCT VIEW
+          {{ $t('admin.events.productView') }}
         </p>
 
         <h2 class="text-2xl md:text-3xl font-bold mt-2">
@@ -74,7 +74,7 @@ onMounted(async () => {
 
       <div class="bg-white p-5 rounded-2xl border">
         <p class="text-gray-500 text-sm">
-          ADD TO CART
+          {{ $t('admin.events.addToCart') }}
         </p>
 
         <h2 class="text-2xl md:text-3xl font-bold mt-2">
@@ -84,7 +84,7 @@ onMounted(async () => {
 
       <div class="bg-white p-5 rounded-2xl border">
         <p class="text-gray-500 text-sm">
-          ORDERS
+          {{ $t('admin.events.orders') }}
         </p>
 
         <h2 class="text-2xl md:text-3xl font-bold mt-2">
@@ -114,7 +114,7 @@ onMounted(async () => {
       >
 
         <h3 class="text-xl font-bold mb-4">
-          Выручка по дням
+          {{ $t('admin.dashboard.revenueByDay') }}
         </h3>
 
         <RevenueChart :data="data.orders" />
@@ -132,7 +132,7 @@ onMounted(async () => {
       >
 
         <h3 class="text-xl font-bold mb-4">
-          Заказы по дням
+          {{ $t('admin.dashboard.ordersByDay') }}
         </h3>
 
         <div
@@ -192,7 +192,7 @@ onMounted(async () => {
       >
 
         <h3 class="text-xl font-bold mb-4">
-          Популярные товары
+          {{ $t('admin.dashboard.popular') }}
         </h3>
 
         <TopProducts
@@ -212,7 +212,7 @@ onMounted(async () => {
       >
 
         <h3 class="text-xl font-bold mb-4">
-          Последние заказы
+          {{ $t('admin.dashboard.recent') }}
         </h3>
 
         <RecentOrders

@@ -24,6 +24,9 @@ from '../store/favorites'
 
 import { trackEvent }
 from '../lib/analytics'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const cart = useCartStore()
 
@@ -72,7 +75,7 @@ const addToCart = () => {
 
   if (!selectedVariant.value) {
 
-    alert('Выберите размер')
+    alert(t('product.chooseSize'))
 
     return
   }
@@ -233,7 +236,7 @@ const selectedVariant =
                 active:scale-95
               "
             >
-              Добавить в корзину
+              {{ $t('product.addToCart') }}
             </button>
 
             <button

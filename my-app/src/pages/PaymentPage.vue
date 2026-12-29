@@ -30,7 +30,7 @@ import Header from '../widgets/Header.vue'
           mb-8
         "
       >
-        Оплата
+        {{ $t('payment.title') }}
       </h1>
 
       <div
@@ -61,7 +61,7 @@ import Header from '../widgets/Header.vue'
               font-semibold
             "
           >
-            Безопасные платежи
+            {{ $t('payment.secureTitle') }}
           </h2>
 
           <p
@@ -71,7 +71,7 @@ import Header from '../widgets/Header.vue'
               mt-1
             "
           >
-            Все платежи защищены по стандарту PCI DSS
+            {{ $t('payment.secureText') }}
           </p>
 
         </div>
@@ -102,11 +102,11 @@ import Header from '../widgets/Header.vue'
           </div>
 
           <h3 class="text-xl font-semibold mb-2">
-            Банковские карты
+            {{ $t('payment.cardsTitle') }}
           </h3>
 
           <p class="text-gray-500 mb-4">
-            Visa, MasterCard, МИР
+            {{ $t('payment.cardsBrands') }}
           </p>
 
           <ul
@@ -116,9 +116,9 @@ import Header from '../widgets/Header.vue'
               space-y-2
             "
           >
-            <li>• Мгновенное зачисление</li>
-            <li>• 3D Secure защита</li>
-            <li>• Возврат на карту</li>
+            <li>{{ $t('payment.cardsInstant') }}</li>
+            <li>{{ $t('payment.cards3ds') }}</li>
+            <li>{{ $t('payment.cardsRefund') }}</li>
           </ul>
         </div>
 
@@ -136,11 +136,11 @@ import Header from '../widgets/Header.vue'
           </div>
 
           <h3 class="text-xl font-semibold mb-2">
-            Электронные кошельки
+            {{ $t('payment.walletsTitle') }}
           </h3>
 
           <p class="text-gray-500 mb-4">
-            ЮMoney, QIWI, WebMoney
+            {{ $t('payment.walletsBrands') }}
           </p>
 
           <ul
@@ -150,9 +150,9 @@ import Header from '../widgets/Header.vue'
               space-y-2
             "
           >
-            <li>• Быстрая оплата</li>
-            <li>• Без комиссии</li>
-            <li>• Удобный возврат</li>
+            <li>{{ $t('payment.walletsFast') }}</li>
+            <li>{{ $t('payment.walletsNoFee') }}</li>
+            <li>{{ $t('payment.walletsRefund') }}</li>
           </ul>
         </div>
 

@@ -12,6 +12,9 @@ import {
 } from 'chart.js'
 
 import { Line } from 'vue-chartjs'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 ChartJS.register(
   LineElement,
@@ -34,7 +37,7 @@ const chartData = computed(() => ({
 
   datasets: [
     {
-      label: 'Выручка',
+      label: t('admin.stats.revenue'),
 
       data: props.data.map(i => i.revenue),
 

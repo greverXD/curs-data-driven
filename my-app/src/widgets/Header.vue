@@ -3,6 +3,7 @@ import { useAuthStore } from '../store/auth'
 import { useRouter } from 'vue-router'
 import { computed, watch, ref } from 'vue'
 import { useCartStore } from '../store/cart'
+import LocaleSwitcher from '../features/locale/LocaleSwitcher.vue'
 
 const cart = useCartStore()
 const auth = useAuthStore()
@@ -49,19 +50,19 @@ watch(isMenuOpen, (val) => {
         <nav class="hidden md:flex gap-4 text-gray-600">
 
           <router-link to="/">
-            Главная
+            {{ $t('nav.home') }}
           </router-link>
 
           <router-link to="/catalog">
-            Каталог
+            {{ $t('nav.catalog') }}
           </router-link>
 
           <router-link to="/new">
-            Новинки
+            {{ $t('nav.new') }}
           </router-link>
 
           <router-link to="/sale">
-            Распродажа
+            {{ $t('nav.sale') }}
           </router-link>
 
         </nav>
@@ -72,6 +73,8 @@ watch(isMenuOpen, (val) => {
 
         <div class="hidden md:flex items-center gap-4">
 
+          <LocaleSwitcher />
+
           <button class="hover:scale-110 transition">
             🔍
           </button>
@@ -79,7 +82,7 @@ watch(isMenuOpen, (val) => {
           <template v-if="isAuth">
 
             <button @click="handleLogout">
-              Выйти
+              {{ $t('nav.logout') }}
             </button>
 
             <router-link to="/account">
@@ -91,7 +94,7 @@ watch(isMenuOpen, (val) => {
           <template v-else>
 
             <router-link to="/auth">
-              Войти
+              {{ $t('nav.login') }}
             </router-link>
 
           </template>
@@ -166,7 +169,7 @@ watch(isMenuOpen, (val) => {
         <div class="flex items-center justify-between mb-10">
 
           <h2 class="text-2xl font-bold">
-            Menu
+            {{ $t('nav.menu') }}
           </h2>
 
           <button
@@ -178,22 +181,24 @@ watch(isMenuOpen, (val) => {
 
         </div>
 
+        <LocaleSwitcher class="mb-8 self-start w-fit" />
+
         <nav class="flex flex-col gap-6 text-lg">
 
           <router-link to="/" @click="closeMenu">
-            Главная
+            {{ $t('nav.home') }}
           </router-link>
 
           <router-link to="/catalog" @click="closeMenu">
-            Каталог
+            {{ $t('nav.catalog') }}
           </router-link>
 
           <router-link to="/new" @click="closeMenu">
-            Новинки
+            {{ $t('nav.new') }}
           </router-link>
 
           <router-link to="/sale" @click="closeMenu">
-            Распродажа
+            {{ $t('nav.sale') }}
           </router-link>
 
           <template v-if="isAuth">
@@ -202,21 +207,21 @@ watch(isMenuOpen, (val) => {
               to="/account"
               @click="closeMenu"
             >
-              Аккаунт
+              {{ $t('nav.account') }}
             </router-link>
 
             <button
               class="text-left"
               @click="cart.openCart(); closeMenu()"
             >
-              Корзина
+              {{ $t('nav.cart') }}
             </button>
 
             <button
               class="text-left text-red-500"
               @click="handleLogout"
             >
-              Выйти
+              {{ $t('nav.logout') }}
             </button>
 
           </template>
@@ -227,7 +232,7 @@ watch(isMenuOpen, (val) => {
               to="/auth"
               @click="closeMenu"
             >
-              Войти
+              {{ $t('nav.login') }}
             </router-link>
 
           </template>

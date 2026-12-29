@@ -1,18 +1,9 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
+import { CATEGORIES } from '../lib/categories'
 
 const router = useRouter()
 
-const categories = [
-  'Кроссовки',
-  'Футболки',
-  'Куртки',
-  'Штаны',
-  'Худи',
-  'Аксессуары',
-  'Шорты',
-  'Рубашки'
-]
 
 const goToCategory = (category: string) => {
   router.push(`/catalog?category=${category}`)
@@ -23,15 +14,15 @@ const goToCategory = (category: string) => {
   <section class="px-4 md:px-8 py-10">
 
     <h2 class="text-2xl md:text-3xl font-bold mb-6">
-      Категории
+      {{ $t('home.categories') }}
     </h2>
 
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
 
       <div
-        v-for="cat in categories"
-        :key="cat"
-        @click="goToCategory(cat)"
+        v-for="cat in CATEGORIES"
+        :key="cat.value"
+        @click="goToCategory(cat.value)"
         class="
           h-24 md:h-32
           bg-gray-100
@@ -50,7 +41,7 @@ const goToCategory = (category: string) => {
           px-2
         "
       >
-        {{ cat }}
+        {{ $t('categories.' + cat.key) }}
       </div>
 
     </div>

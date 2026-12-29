@@ -34,11 +34,11 @@ onMounted(async () => {
       <div class="mb-8 md:mb-10">
 
         <h1 class="text-3xl md:text-5xl font-bold">
-          Распродажа
+          {{ $t('catalog.saleTitle') }}
         </h1>
 
         <p class="text-gray-500 mt-2">
-          Лучшие предложения со скидками
+          {{ $t('catalog.saleSubtitle') }}
         </p>
 
       </div>

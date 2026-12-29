@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import * as orderController from './order.controller'
 import { authMiddleware } from '../../middlewares/auth.middleware'
+import { roleMiddleware } from '../../middlewares/role.middleware'
 
 const router = Router()
 
@@ -11,6 +12,7 @@ router.get('/my', authMiddleware, orderController.getMyOrders)
 router.get(
   '/admin/all',
   authMiddleware,
+  roleMiddleware(['ADMIN']),
   orderController.getAll
 )
 

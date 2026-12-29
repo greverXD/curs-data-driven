@@ -5,11 +5,12 @@ import Footer from '../widgets/Footer.vue'
 import CatalogFilters from '../widgets/CatalogFilter.vue'
 import CatalogList from '../widgets/CatalogList.vue'
 import { useRoute } from 'vue-router'
+import { ALL_CATEGORIES } from '../lib/categories'
 
 const route = useRoute()
 
 const selectedCategory = ref(
-  (route.query.category as string) || 'Все'
+  (route.query.category as string) || ALL_CATEGORIES
 )
 
 const sortOrder = ref<'asc' | 'desc' | null>(null)
@@ -21,7 +22,7 @@ const sortOrder = ref<'asc' | 'desc' | null>(null)
   <main class="px-4 md:px-10 py-6 md:py-10">
 
     <h1 class="text-3xl md:text-4xl font-bold mb-6">
-      Каталог
+      {{ $t('catalog.title') }}
     </h1>
 
     <div class="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6 md:gap-10">

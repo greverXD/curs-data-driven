@@ -72,7 +72,7 @@ defineEmits(['selectSize'])
     <div class="mt-8">
 
       <p class="mb-3 font-medium">
-        Размер
+        {{ $t('product.size') }}
       </p>
 
       <div class="flex gap-3 flex-wrap">
@@ -104,11 +104,11 @@ defineEmits(['selectSize'])
  <div class="mt-6 text-sm text-gray-500">
 
       <span v-if="selectedVariant?.stock > 0">
-        В наличии: {{ selectedVariant.stock }}
+        {{ $t('product.inStock', { count: selectedVariant.stock }) }}
       </span>
 
       <span v-else class="text-red-500">
-        Нет в наличии
+        {{ $t('product.outOfStock') }}
       </span>
 
     </div>

@@ -8,6 +8,9 @@ import {
   LinearScale,
   PointElement
 } from 'chart.js'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 ChartJS.register(LineElement, CategoryScale, LinearScale, PointElement)
 
@@ -19,7 +22,7 @@ const chartData = computed(() => ({
   labels: props.data.map(i => i.date),
   datasets: [
     {
-      label: 'Visits',
+      label: t('charts.visits'),
       data: props.data.map(i => i.count)
     }
   ]
